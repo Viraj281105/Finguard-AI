@@ -168,13 +168,13 @@ Order: S1-01 → S1-02 → S1-03 → S1-09 → S1-05 → S1-06 → S1-04 → S1-
 * **Acceptance:** broken-repository test returns zero foreign rows under RLS; matrix covers 100 % of endpoints; rotation drill: tokens signed with the old key still verify during the window, then fail; p95 regression ≤ 10 %.
 * **Cost:** none. **Rollback:** `DISABLE ROW LEVEL SECURITY`; keep previous key accepted. **Portfolio:** defence-in-depth. **DoD:** ADR-007 ([ADR-007-tenant-isolation-and-key-rotation.md](ADR-007-tenant-isolation-and-key-rotation.md)) accepted.
 
-### S1-04 — Idempotency keys and resilience review · **P2** · 4 d
+### S1-04 — Idempotency keys and resilience review · **P2** · 4 d [Completed]
 * **Proposal:** `Idempotency-Key` per [04 §3](04-service-boundaries-and-contracts.md#3-rest-api-contract-policy); review timeouts/retries (`AiClient` already bounded **[V]**); add per-request server timeout. **Dependencies:** S1-02. **Acceptance:** same key twice → one row, same response; different body → 422; concurrent same key → one effect (10-thread test). **Security:** keys are per-user; stored hash only. **Cost:** table + purge. **Rollback:** header is optional. **Portfolio:** API reliability. **DoD:** documented in `docs/API.md`.
 
-### S1-07 — Schema hardening · **P2** · 2 d
+### S1-07 — Schema hardening · **P2** · 2 d [Completed]
 * **Proposal:** `CHECK (amount > 0)` on `transactions` via `NOT VALID` + `VALIDATE`; expand/contract policy document; ADR on id/timestamp conventions; migration lint (no `ALTER … NOT NULL` without default in one step). **Dependencies:** S0-04. **Acceptance:** migration applies on a 1 M-row synthetic table with lock time < 1 s **[E]** (measured); rejected insert test; recovery statement in header. **Rollback:** `DROP CONSTRAINT`. **Security:** integrity. **Cost:** none. **Portfolio:** safe migrations. **DoD:** policy in `docs/DATABASE.md`.
 
-### S1-08 — Frontend delivery: splitting, e2e, accessibility, TS 7 pilot · **P2** · 6 d
+### S1-08 — Frontend delivery: splitting, e2e, accessibility, TS 7 pilot · **P2** · 6 d [Completed]
 * **Proposal:** route-level `lazy()` (bundle 488 kB → target initial ≤ 250 kB **[E]**); Playwright suite for the main workflow in CI (v0.11.0 scope); axe checks; TS 7 on a branch. **Dependencies:** S1-03. **Acceptance:** e2e green locally and in CI; no critical axe violations on main pages; TS 7 parity (same 150 tests, clean `tsc`). **Security:** CSP unaffected (verified). **Cost:** CI minutes. **Rollback:** revert; keep TS 5.9. **Portfolio:** frontend quality. **DoD:** KI-030 (frontend) closed.
 
 ---

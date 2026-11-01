@@ -26,6 +26,7 @@ There is no API version prefix. See [DECISIONS.md](DECISIONS.md) D-07.
 - **Brute-Force Rate Limiting & Denial of Service Protection**: An in-memory bounded LRU map (5,000 max entries) tracks failed authentication attempts. Limits: 5 failed attempts per (IP, normalized email) pair in 60s, 20 failed attempts per IP, and 15 failed attempts per account (preventing lock-out DoS attacks from rotated IPs). Excess requests return HTTP `429 Too Many Requests` with a `Retry-After: 60` header.
 - **Trusted Proxy Resolution**: Client IP addresses are resolved from `X-Forwarded-For` only when requests originate from configured trusted proxies (`app.trusted-proxies`); untrusted client-supplied forwarding headers are discarded (R-3).
 - **Email Normalization**: Emails are trimmed and converted to lowercase on registration, login, and token generation (D-05).
+- **Idempotency Keys (S1-04, 04 §3)**: Mutating creation endpoints (`POST /api/transactions`, `/api/loans`, `/api/investments`, `/api/budgets`, `/api/goals`, `/api/upload/csv`) support an optional `Idempotency-Key: <key>` header (unique string ≤ 255 chars). Re-submitting the same key with an identical payload returns the cached response with `Idempotent-Replayed: true`. Re-submitting the same key with a modified payload returns `422 Unprocessable Entity`. Concurrent same-key requests serialize safely so that exactly one execution runs and others replay. Stored keys are isolated per user under PostgreSQL RLS and purged after 24 hours.
 
 ### `POST /api/auth/register`
 

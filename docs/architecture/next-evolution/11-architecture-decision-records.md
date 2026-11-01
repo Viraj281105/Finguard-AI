@@ -19,7 +19,7 @@ All records are **Proposed** as of 2026-10-28; none is Accepted until the projec
 ## ADR-005 — Go: reconciler first; ingestion extraction only behind a measured gate
 **Context.** Import of 10,000 rows took 9.9 s including classification **[H]**; no demonstrated CPU/memory conflict; parser isolation is a modest security benefit. **Decision.** Introduce Go for (a) an independent read-only reconciler, (b) a benchmark harness; build the Go statement worker only if the S2-01 benchmark or a new binary-format requirement justifies it. **Alternatives.** Go ingestion now; Rust parser; keep Java only. **Trade-offs.** Adds a second backend toolchain (CI, images, patching) for a narrow, valuable job. **Revisit when** S2-01 results are in, or PDF/OCR statements are accepted.
 
-## ADR-006 — Identifier and timestamp conventions: legacy preserved, new tables modern
+## ADR-006 — Identifier, timestamp conventions and schema hardening [Accepted]
 **Context.** Existing tables use `varchar(255)` UUID strings and zone-less `timestamp` **[V]**; rewriting is risky and gives users nothing. **Decision.** Do not migrate existing columns; new tables use `uuid` and `timestamptz`; the mixed convention is documented. **Alternatives.** Full migration to `uuid`/`timestamptz`. **Trade-offs.** Permanent inconsistency vs avoided risky rewrites. **Revisit when** a table is rebuilt for another reason (partitioning at L2 is the natural moment).
 
 ## ADR-007 — Tenant isolation: application scoping + RLS backstop (pilot) [Accepted]

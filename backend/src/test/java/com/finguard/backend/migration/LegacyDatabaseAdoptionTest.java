@@ -56,7 +56,7 @@ class LegacyDatabaseAdoptionTest {
 
             List<Map<String, Object>> history = jdbc.queryForList(
                     "select version, type, success from flyway_schema_history order by installed_rank");
-            assertThat(history).hasSize(10);
+            assertThat(history).hasSize(12);
             assertThat(history.get(0)).containsEntry("version", "1").containsEntry("type", "BASELINE")
                     .containsEntry("success", true);
             assertThat(history.get(1)).containsEntry("version", "2").containsEntry("type", "SQL")
@@ -77,6 +77,10 @@ class LegacyDatabaseAdoptionTest {
                     .containsEntry("success", true);
             assertThat(history.get(9)).containsEntry("version", "10").containsEntry("type", "SQL")
                     .containsEntry("success", true);
+            assertThat(history.get(10)).containsEntry("version", "11").containsEntry("type", "SQL")
+                    .containsEntry("success", true);
+            assertThat(history.get(11)).containsEntry("version", "12").containsEntry("type", "SQL")
+                    .containsEntry("success", true);
 
             // Verify V6 tables (budgets, financial_goals, goal_contributions)
             jdbc.update("insert into budgets (id, user_id, year_month, category, amount, created_at, updated_at) " +
@@ -91,6 +95,14 @@ class LegacyDatabaseAdoptionTest {
                     "values ('g1', 'u1', 'Emergency', 100000.00, 0.00, 'ACTIVE', now(), now())");
             assertThat(jdbc.queryForObject("select target_amount from financial_goals where id = 'g1'", java.math.BigDecimal.class))
                     .isEqualByComparingTo("100000.00");
+
+            // Verify V12 schema hardening (ck_transactions_positive_amount)
+            assertThatThrownBy(() -> jdbc.update("insert into transactions (id, user_id, title, amount, type, source, txn_date, created_at) " +
+                    "values ('zero-tx', 'u1', 'Zero Amount', 0.00, 'EXPENSE', 'MANUAL', '2026-10-01', now())"))
+                    .hasMessageContaining("ck_transactions_positive_amount");
+            assertThatThrownBy(() -> jdbc.update("insert into transactions (id, user_id, title, amount, type, source, txn_date, created_at) " +
+                    "values ('neg-tx', 'u1', 'Negative Amount', -50.00, 'EXPENSE', 'MANUAL', '2026-10-01', now())"))
+                    .hasMessageContaining("ck_transactions_positive_amount");
 
             // V5 normalised the free-text categories without losing anything.
             assertThat(category(jdbc, "c1")).containsEntry("category", "DINING").containsEntry("category_source", "USER");
