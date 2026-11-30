@@ -1,6 +1,6 @@
 # S2-02 — Ledger reconciler: design and plan
 
-**Status:** approved 2026-11-30. **Decision record:** [ADR-021](11-architecture-decision-records.md).
+**Status:** approved 2026-11-30; **partly built**. **Decision record:** ADR-021 (not yet written).
 **Source:** [04 §6](04-service-boundaries-and-contracts.md#6-go-reconciler-contract-i-4), [07 Project G](07-project-catalog.md),
 [08 S2-02](08-implementation-roadmap.md).
 
@@ -53,3 +53,15 @@ behaviour gets a failing test first.
 **Review focus** (inputs most likely to bite): a month holding only transfers (a row with zeros, not no row); a refund
 larger than the month's spending; income of zero (savings rate absent, not zero); a savings rate exactly on a half at both
 signs; an event still being processed while the reconciler runs.
+
+## 4. Progress and handoff (2026-11-30)
+
+- **Done:** tasks 1 to 3 (commit `34cfeab`). Go tests and the Java golden, migration and restore-drill tests passed.
+- **Not run:** the full backend suite since `V14` was added; the fuzz target in fuzzing mode.
+- **Left:** tasks 4 to 7. There is no command to run yet, so the checks are reachable only from tests.
+- **Changed from the approved plan:** no `jqwik` (its user guide states it is not meant for AI coding agents); the Java
+  property test uses plain JUnit.
+- **Local setup:** Go 1.27.4; run tests with `GOTOOLCHAIN=local` and `TESTCONTAINERS_RYUK_DISABLED=true` (avoids pulling
+  a further image). Not downloaded or approved: a `golang` builder image for the Dockerfile.
+- **Branch base:** `s2-05-event-consumers` (pull request 71, unmerged when this started).
+
