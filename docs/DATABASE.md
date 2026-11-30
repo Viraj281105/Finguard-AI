@@ -211,6 +211,20 @@ Loan interest rate is `numeric(10,4)` allowing up to 4 decimal places (e.g. 8.75
 | `V5__transaction_categorisation.sql` | Categorisation (v0.5.0). `transactions`: adds `category_needs_review`, `category_confidence_calibrated`, `category_rule`, `category_updated_at`; **normalises existing free-text categories** to the canonical taxonomy (known labels mapped — `Food`→`DINING`, `Rent`→`HOUSING`, `EMI`→`LOAN_PAYMENTS`, `Salary`/`Freelance`/`Business`/`Investment Returns`→`INCOME`, `Other`→`UNCATEGORIZED`, …; blank → null; anything else → `UNCATEGORIZED` with the original text appended to `note` as `Previous category: …`, so nothing is lost); marks every pre-existing categorised row `category_source = 'USER'` (only people could set categories before, and automation must never overwrite them); repairs rows that kept a source after their category was cleared; adds the three `CHECK` constraints above and `idx_transactions_user_category_source`. `upload_jobs`: adds `classification_status` and `classified_rows`. Verified with data by `LegacyDatabaseAdoptionTest` and the taxonomy list by `TaxonomyContractTest`. |
 | `V6__budgeting_and_financial_goals.sql` | Budgeting & Goals (v0.7.0). Adds `budgets` table with month/amount/category check constraints and partial unique indexes (`uq_budgets_user_month_category`, `uq_budgets_user_month_overall`); adds `financial_goals` table with status constraints (`ACTIVE`, `COMPLETED`, `ARCHIVED`) and positive target amount checks; adds `goal_contributions` table with positive amount check and cascading foreign key to `financial_goals`. Verified by `LegacyDatabaseAdoptionTest` and `BackendApplicationTests`. |
 | `V7__saved_scenarios.sql` | Saved scenarios (v0.9.0). Adds `saved_scenarios` (`id`, `user_id` -> `users` ON DELETE CASCADE, `name` <= 80 and not blank, `horizon_months` 1..12, `request_json` and `result_json` as text, `method_version`, `created_at`) with an index on `(user_id, created_at DESC)`. Stores the user-chosen adjustments and the result snapshot only; no ledger data is copied. Verified by `LegacyDatabaseAdoptionTest` (seven history rows) and `SavedScenarioApiTest`. |
+| `V8__event_outbox_inbox_and_audit_log.sql` | Transactional outbox, consumer inbox, audit log, and event publication registry (S1-02). |
+| `V9__privacy_lifecycle_and_retention.sql` | Privacy lifecycle, deletion grace periods, and retention timestamps (S1-05). |
+| `V10__row_level_security_pilot.sql` | Tenant isolation hardening via PostgreSQL Row-Level Security (RLS) pilot across domain tables (S1-06). |
+| `V11__idempotency_keys.sql` | RFC/Stripe-style `idempotency_keys` table with unique user-key constraint and RLS pilot integration (S1-04). |
+| `V12__transactions_amount_check.sql` | Schema hardening: enforces `CHECK (amount > 0)` on `transactions` using zero-downtime two-phase `NOT VALID` + `VALIDATE` (S1-07). |
+
+## Expand/Contract and Zero-Downtime Migration Policy (S1-07, 09 §6)
+
+Every schema migration must adhere to the rolling-deployment-safe checklist:
+1. **Expand-First**: Add new columns as nullable, or with a default value. Never drop or rename a column in the same release as its consumers.
+2. **Two-Phase Constraints**: New `CHECK` constraints on high-volume tables (e.g., `transactions`) MUST be added with `NOT VALID` (taking only a millisecond catalog lock) and then validated with `VALIDATE CONSTRAINT` without taking an exclusive table lock.
+3. **Concurrent Indexes**: Production indexes must be created with `CREATE INDEX CONCURRENTLY` where supported.
+4. **No Destructive Operations**: `DROP COLUMN`, `ALTER ... NOT NULL` without a default, or table rewrites are prohibited in a single step.
+5. **Rollback Recovery Statement**: Every migration file must include a header documenting the reverse/recovery SQL statement.
 
 ## Planned schema changes (not implemented)
 

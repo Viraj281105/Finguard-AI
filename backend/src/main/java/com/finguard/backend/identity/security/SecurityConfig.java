@@ -1,6 +1,7 @@
 package com.finguard.backend.identity.security;
 
 import com.finguard.backend.common.config.CorsProperties;
+import com.finguard.backend.common.idempotency.web.IdempotencyFilter;
 import com.finguard.backend.identity.domain.UserRepository;
 import jakarta.servlet.ServletContext;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +40,7 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
+    private final IdempotencyFilter idempotencyFilter;
     private final UserRepository userRepository;
     private final CorsProperties corsProperties;
     private final RestAuthenticationHandlers authenticationHandlers;
@@ -78,7 +80,8 @@ public class SecurityConfig {
                 .authenticationEntryPoint(authenticationHandlers)
                 .accessDeniedHandler(authenticationHandlers)
             )
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+            .addFilterAfter(idempotencyFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
@@ -92,6 +95,13 @@ public class SecurityConfig {
     }
 
     @Bean
+    public FilterRegistrationBean<IdempotencyFilter> idempotencyFilterRegistration(IdempotencyFilter filter) {
+        FilterRegistrationBean<IdempotencyFilter> registration = new FilterRegistrationBean<>(filter);
+        registration.setEnabled(false);
+        return registration;
+    }
+
+    @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(corsProperties.allowedOrigins());
@@ -99,7 +109,7 @@ public class SecurityConfig {
         configuration.setAllowedHeaders(List.of("*"));
         // Without this a browser hides the pagination headers from the frontend (they are not CORS-safelisted):
         // the Transactions page then showed only the first page and "Page 1 of 1" (found by the end-to-end audit).
-        configuration.setExposedHeaders(List.of("X-Total-Count", "X-Page", "X-Page-Size", "X-Total-Pages"));
+        configuration.setExposedHeaders(List.of("X-Total-Count", "X-Page", "X-Page-Size", "X-Total-Pages", "Idempotent-Replayed"));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
