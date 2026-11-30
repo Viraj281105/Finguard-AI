@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import ErrorBanner from "../../../shared/components/ErrorBanner";
 import { budgetAPI } from "../api";
 import type { Budget, CategoryBudgetPerformance } from "../types";
@@ -47,6 +47,8 @@ export default function AddBudgetModal({
       ? String(editingBudget.budgetedAmount)
       : String(editingBudget.amount)
     : "";
+
+  const fieldId = useId();
 
   const [scope, setScope] = useState<string>(initialCategory);
   const [amount, setAmount] = useState<string>(initialAmount);
@@ -112,10 +114,10 @@ export default function AddBudgetModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           {!isEditing ? (
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor={`${fieldId}-1`} className="block text-xs font-semibold text-slate-700 mb-1">
                 Budget Scope
               </label>
-              <select
+              <select id={`${fieldId}-1`}
                 value={scope}
                 onChange={(e) => setScope(e.target.value)}
                 className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
@@ -150,10 +152,10 @@ export default function AddBudgetModal({
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor={`${fieldId}-2`} className="block text-xs font-semibold text-slate-700 mb-1">
               Monthly Budget Limit (₹)
             </label>
-            <input
+            <input id={`${fieldId}-2`}
               type="number"
               step="0.01"
               min="0.01"

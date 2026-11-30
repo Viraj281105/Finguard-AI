@@ -206,7 +206,7 @@ public class TransactionService {
     }
 
     /** Persists a batch atomically: either every transaction is saved or none is. Used by statement import. */
-    @Transactional
+    @Transactional(timeout = 120) // bulk work: longer than the request budget (spring.transaction.default-timeout)
     public List<Transaction> saveAll(List<Transaction> transactions) {
         List<Transaction> saved = transactionRepository.saveAll(transactions);
         if (!saved.isEmpty()) {
@@ -250,7 +250,7 @@ public class TransactionService {
      *
      * @return how many transactions actually received a category
      */
-    @Transactional
+    @Transactional(timeout = 120) // bulk work
     public int applyAutomaticCategories(String userId, Map<String, AutomaticCategory> byTransactionId) {
         if (byTransactionId == null || byTransactionId.isEmpty()) {
             return 0;

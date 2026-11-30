@@ -1,4 +1,5 @@
 import { apiClient } from "../../shared/api/client";
+import { postOnce } from "../../shared/api/idempotency";
 import type {
   PagedTransactions, ReclassifyResult, Transaction, TransactionInput, TransactionQuery,
 } from "./types";
@@ -26,7 +27,7 @@ export const transactionAPI = {
     apiClient.get<Transaction>(`/transactions/${id}`).then((r) => r.data),
 
   create: (input: TransactionInput) =>
-    apiClient.post<Transaction>("/transactions", input).then((r) => r.data),
+    postOnce<Transaction>("/transactions", input).then((r) => r.data),
 
   update: (id: string, input: TransactionInput) =>
     apiClient.put<Transaction>(`/transactions/${id}`, input).then((r) => r.data),
