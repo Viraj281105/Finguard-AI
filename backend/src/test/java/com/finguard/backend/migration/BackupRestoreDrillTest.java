@@ -23,6 +23,7 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -134,8 +135,8 @@ class BackupRestoreDrillTest {
                     .isEqualTo(sourceCount)
                     .isGreaterThan(0);
 
-            String checksumSql = "SELECT coalesce(md5(string_agg(t::text, '|' ORDER BY 1)), 'EMPTY') "
-                    + "FROM (SELECT * FROM " + table + " ORDER BY 1) t";
+            String checksumSql = "SELECT coalesce(md5(string_agg(t::text, '|' ORDER BY t::text)), 'EMPTY') "
+                    + "FROM " + table + " t";
             String sourceChecksum = sourceJdbc.queryForObject(checksumSql, String.class);
             String targetChecksum = targetJdbc.queryForObject(checksumSql, String.class);
             assertThat(targetChecksum)
@@ -182,6 +183,28 @@ class BackupRestoreDrillTest {
                 .contains("pg_dump -Fc")
                 .contains("pg_restore --no-owner --no-privileges --exit-on-error")
                 .contains("flyway_schema_history");
+    }
+
+    @Test
+    void theDrillChecksumsDoNotDependOnTheOrderRowsAreStoredIn() throws Exception {
+        JdbcTemplate jdbc = new JdbcTemplate(new DriverManagerDataSource(
+                TestPostgres.createDatabase("backup_drill_row_order"), "postgres", "postgres"));
+        // The same rows stored in opposite orders, and a first column that does not tell them apart.
+        jdbc.execute("CREATE TABLE stored_one_way (consumer text, event_id int)");
+        jdbc.execute("CREATE TABLE stored_the_other (consumer text, event_id int)");
+        jdbc.execute("INSERT INTO stored_one_way VALUES ('audit-writer', 1), ('audit-writer', 2)");
+        jdbc.execute("INSERT INTO stored_the_other VALUES ('audit-writer', 2), ('audit-writer', 1)");
+
+        for (String script : List.of("scripts/restore-drill.sh", "scripts/restore-drill.ps1")) {
+            var query = Pattern.compile("\"(SELECT count[^\"]*)\"")
+                    .matcher(Files.readString(ROOT.resolve(script), StandardCharsets.UTF_8));
+            assertThat(query.find()).as("checksum query in %s", script).isTrue();
+            String checksum = query.group(1).replace("${tbl}", "TABLE_NAME").replace("$tbl", "TABLE_NAME");
+
+            assertThat(jdbc.queryForObject(checksum.replace("TABLE_NAME", "stored_the_other"), String.class))
+                    .as(script)
+                    .isEqualTo(jdbc.queryForObject(checksum.replace("TABLE_NAME", "stored_one_way"), String.class));
+        }
     }
 
     private static void seedSyntheticFinancialData(JdbcTemplate jdbc) {

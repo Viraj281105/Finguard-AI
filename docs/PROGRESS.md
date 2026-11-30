@@ -42,6 +42,11 @@ Labels: see [README.md](README.md#status-vocabulary-used-in-every-document).
 > browser tests added to CI, unlabeled dialog fields fixed, TypeScript 7 trialled and deferred (ADR-019). Open: serious colour-contrast
 > findings (KI-068) and the first hosted run of the browser tests (KI-066).
 
+> **S2-05 event consumers (2026-11-30).** `analytics-refresh` maintains `analytics.monthly_summary` (V13) and
+> `review-metrics` counts category reviews by rule family. Automatic categorisation now publishes `ledger.period_changed`
+> (it did not). Fixed: event delivery on the writing thread exhausted the connection pool under concurrent writes (ADR-020).
+> Measured on a developer machine: 50 batches of 100 rows, summary lag p99 0.47 s. Limits: KI-069.
+
 ## 1. Snapshot
 
 | | |

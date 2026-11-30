@@ -82,9 +82,12 @@ For every table in `public` (`flyway_schema_history`, `users`, `refresh_tokens`,
 
 ```sql
 SELECT count(*) AS row_count,
-       coalesce(md5(string_agg(t::text, '|' ORDER BY 1)), 'EMPTY') AS table_md5
-FROM (SELECT * FROM transactions ORDER BY 1) t;
+       coalesce(md5(string_agg(t::text, '|' ORDER BY t::text)), 'EMPTY') AS table_md5
+FROM transactions t;
 ```
+
+Order by the whole row. Ordering by a position (`ORDER BY 1` inside the aggregate) sorts by nothing, and the checksum then
+changes with the order rows happen to be stored in.
 
 ### 4.3 Authoritative Financial Ledger Invariants
 

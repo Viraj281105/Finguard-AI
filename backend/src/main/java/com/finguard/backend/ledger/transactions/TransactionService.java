@@ -258,6 +258,7 @@ public class TransactionService {
         List<String> ids = List.copyOf(byTransactionId.keySet());
         LocalDateTime now = LocalDateTime.now();
         int applied = 0;
+        Set<String> changedMonths = new TreeSet<>();
         for (int from = 0; from < ids.size(); from += LOCK_CHUNK) {
             List<String> chunk = ids.subList(from, Math.min(from + LOCK_CHUNK, ids.size()));
             for (Transaction t : transactionRepository.lockByCategorySource(userId, chunk, CategorySource.NONE)) {
@@ -274,8 +275,11 @@ public class TransactionService {
                 t.setCategoryNeedsReview(auto.needsReview());
                 t.setCategoryUpdatedAt(now);
                 applied++;
+                changedMonths.add(YearMonth.from(t.getDate()).toString());
             }
         }
+        // A category decides whether a row counts as spending, so the months' figures changed.
+        publishPeriodChanged(userId, "categorisation", List.copyOf(changedMonths), "CATEGORY");
         return applied;
     }
 

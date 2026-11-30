@@ -1,7 +1,9 @@
 package com.finguard.backend.common.events;
 
+import com.finguard.backend.common.config.AsyncConfig;
 import com.finguard.backend.common.observability.FinGuardMetrics;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -20,6 +22,7 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.Executor;
 
 /**
  * Transactional Outbox + Consumer Inbox + Dead-Letter Queue dispatcher (S1-02 — Project B).
@@ -47,6 +50,7 @@ public class OutboxEventService {
     private final List<DomainEventConsumer> consumers;
     private final FinGuardMetrics metrics;
     private final TransactionTemplate requiresNewTx;
+    private final Executor deliveryExecutor;
     private volatile boolean eventsEnabled;
 
     public OutboxEventService(
@@ -55,8 +59,10 @@ public class OutboxEventService {
             List<DomainEventConsumer> consumers,
             FinGuardMetrics metrics,
             PlatformTransactionManager transactionManager,
-            @Value("${events.enabled:true}") boolean eventsEnabled
+            @Value("${events.enabled:true}") boolean eventsEnabled,
+            @Qualifier(AsyncConfig.EVENT_EXECUTOR) Executor deliveryExecutor
     ) {
+        this.deliveryExecutor = deliveryExecutor;
         this.jdbc = jdbc;
         this.objectMapper = objectMapper;
         this.consumers = consumers;
@@ -75,8 +81,8 @@ public class OutboxEventService {
     }
 
     /**
-     * Persists a domain event in {@code event_outbox} within the current transaction and schedules
-     * an immediate post-commit relay so in-process consumers run with near-zero latency while
+     * Persists a domain event in {@code event_outbox} within the current transaction and queues
+     * an immediate post-commit delivery so in-process consumers run with near-zero latency while
      * preserving crash recovery via the scheduled poller.
      */
     @Transactional(propagation = Propagation.REQUIRED)
@@ -120,12 +126,15 @@ public class OutboxEventService {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
                 public void afterCommit() {
-                    try {
-                        deliverEventById(eventId);
-                    } catch (Exception e) {
-                        log.warn("Post-commit delivery for event {} deferred to scheduled relay: {}",
-                                eventId, e.getMessage());
-                    }
+                    // Not on this thread: it still holds the writing transaction's connection (see AsyncConfig).
+                    deliveryExecutor.execute(() -> {
+                        try {
+                            deliverEventById(eventId);
+                        } catch (Exception e) {
+                            log.warn("Post-commit delivery for event {} deferred to scheduled relay: {}",
+                                    eventId, e.getMessage());
+                        }
+                    });
                 }
             });
         }

@@ -25,7 +25,7 @@ try {
 
     $tables = (docker exec $container psql -U $dbUser -d $sourceDb -Atc "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;") -split "`r?`n" | Where-Object { $_ -ne '' }
     foreach ($tbl in $tables) {
-        $q = "SELECT count(*) || ':' || coalesce(md5(string_agg(t::text, '|' ORDER BY 1)), 'EMPTY') FROM (SELECT * FROM $tbl ORDER BY 1) t;"
+        $q = "SELECT count(*) || ':' || coalesce(md5(string_agg(t::text, '|' ORDER BY t::text)), 'EMPTY') FROM $tbl t;"
         $srcSig = (docker exec $container psql -U $dbUser -d $sourceDb -Atc $q).Trim()
         $dstSig = (docker exec $container psql -U $dbUser -d $scratchDb -Atc $q).Trim()
         if ($srcSig -ne $dstSig) {

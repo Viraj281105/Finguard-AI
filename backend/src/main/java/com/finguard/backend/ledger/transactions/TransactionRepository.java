@@ -22,6 +22,9 @@ public interface TransactionRepository extends JpaRepository<Transaction, String
 
     List<Transaction> findByUserIdOrderByDateDescCreatedAtDesc(String userId);
 
+    /** One user's rows dated from {@code from} to {@code to}, both included. */
+    List<Transaction> findByUserIdAndDateBetween(String userId, java.time.LocalDate from, java.time.LocalDate to);
+
     /** The user's transactions on or after {@code from}; bounds the history that forecasting reads. */
     List<Transaction> findByUserIdAndDateGreaterThanEqualOrderByDateDescCreatedAtDesc(String userId, java.time.LocalDate from);
 

@@ -10,6 +10,7 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 import java.util.Map;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ThreadPoolExecutor;
 
 /**
  * Bounded thread pool for statement imports. Without it, {@code @Async} would spawn an
@@ -21,6 +22,28 @@ import java.util.concurrent.Executor;
 public class AsyncConfig {
 
     public static final String IMPORT_EXECUTOR = "importTaskExecutor";
+    public static final String EVENT_EXECUTOR = "eventDeliveryExecutor";
+
+    /**
+     * Delivers freshly committed domain events off the thread that wrote them. That thread still holds its database
+     * connection while its after-commit hooks run, so delivering there needed a second connection per request and
+     * exhausted the pool under concurrent writes. Few threads on purpose: they bound the connections delivery can take.
+     * When the queue is full the task is dropped; the event is stored and the scheduled relay delivers it.
+     */
+    @Bean(name = EVENT_EXECUTOR)
+    public Executor eventDeliveryExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(2);
+        executor.setMaxPoolSize(2);
+        executor.setQueueCapacity(1000);
+        executor.setThreadNamePrefix("events-");
+        executor.setTaskDecorator(mdcPropagatingTaskDecorator());
+        executor.setRejectedExecutionHandler(new ThreadPoolExecutor.DiscardPolicy());
+        executor.setWaitForTasksToCompleteOnShutdown(true);
+        executor.setAwaitTerminationSeconds(20);
+        executor.initialize();
+        return executor;
+    }
 
     @Bean(name = IMPORT_EXECUTOR)
     public Executor importTaskExecutor() {

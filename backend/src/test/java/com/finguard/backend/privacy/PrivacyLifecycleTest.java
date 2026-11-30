@@ -30,6 +30,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.awaitility.Awaitility.await;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -235,6 +236,12 @@ class PrivacyLifecycleTest extends IntegrationTest {
         assertThat(CsvFormulaSanitizer.neutralizeFormula("Normal Narration")).isEqualTo("Normal Narration");
     }
 
+    private void awaitAuditEvents(String tenantHash, String... eventTypes) {
+        await().atMost(Duration.ofSeconds(10)).untilAsserted(() -> assertThat(jdbc.queryForList(
+                "SELECT event_type FROM audit_log WHERE tenant_hash = ?", String.class, tenantHash))
+                .contains(eventTypes));
+    }
+
     @Test
     @DisplayName("S1-05: Audit trail records login, category review, export, and delete without narrations; DB trigger blocks mutation")
     void auditTrailRecordsLifecycleEventsConformingToSchemasAndEnforcesAppendOnlyTrigger() throws Exception {
@@ -262,7 +269,9 @@ class PrivacyLifecycleTest extends IntegrationTest {
                         .content(json(Map.of("password", PASSWORD))))
                 .andExpect(status().isOk());
 
-        // 4. Inspect /api/privacy/audit-log before hard delete
+        // 4. Inspect /api/privacy/audit-log before hard delete (delivery runs shortly after each commit)
+        awaitAuditEvents(tenantHash, DomainEventEnvelope.TYPE_ACCOUNT_EXPORTED,
+                DomainEventEnvelope.TYPE_CATEGORY_REVIEWED);
         JsonNode auditLogApi = json.readTree(mvc.perform(as(user, get("/api/privacy/audit-log")))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString());
@@ -281,12 +290,7 @@ class PrivacyLifecycleTest extends IntegrationTest {
         assertThat(deleteResp.path("deletedRows").asInt()).isGreaterThanOrEqualTo(10);
 
         // 6. Verify audit_log rows survive user deletion and include login, export, delete, and category review
-        List<String> recordedEventTypes = jdbc.queryForList(
-                "SELECT event_type FROM audit_log WHERE tenant_hash = ? ORDER BY occurred_at ASC",
-                String.class,
-                tenantHash
-        );
-        assertThat(recordedEventTypes).contains(
+        awaitAuditEvents(tenantHash,
                 DomainEventEnvelope.TYPE_AUTH_LOGGED_IN,
                 DomainEventEnvelope.TYPE_CATEGORY_REVIEWED,
                 DomainEventEnvelope.TYPE_ACCOUNT_EXPORTED,

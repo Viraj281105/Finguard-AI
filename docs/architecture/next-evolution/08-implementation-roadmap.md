@@ -187,7 +187,7 @@ Order: S2-01 → S2-05 → S2-02 → S2-04 → S2-03 → S2-07; S2-06 and S2-08 
 ### S2-01 — Ingestion benchmark and extraction gate · **P1** · 4 d [Completed]
 * **Problem:** "should ingestion move to Go?" is unmeasured. **Evidence:** only an audit figure (10,000 rows/9.9 s **[H]**). **Proposal:** Project A gate. **Dependencies:** S1-01. **Acceptance:** reproducible report; ADR-005 either records "no extraction, numbers X" or authorises S2-06. **Tests:** k6/Go harness, synthetic statements, 1×/10×/100×. **Security:** synthetic data only. **Cost:** CI/laptop. **Rollback:** n/a. **Portfolio:** measurement culture. **DoD:** ADR merged.
 
-### S2-05 — Analytics-refresh and review-metrics consumers · **P2** · 5 d
+### S2-05 — Analytics-refresh and review-metrics consumers · **P2** · 5 d [Implemented 2026-11-30, see ADR-020 and KI-069]
 * **Proposal:** consumers with inbox, recompute-from-ledger, coalescing by user-month; metrics from `category_reviewed`; replay runbook exercised. **Dependencies:** S1-02. **Acceptance:** replay produces identical rows; duplicate delivery harmless; lag ≤ 60 s p99 at 50 concurrent imports. **Security/cost/rollback:** flag `analytics.refresh.enabled`; derived tables droppable. **Portfolio:** idempotent consumers. **DoD:** failure-mode drills documented.
 
 ### S2-02 — Go reconciler and golden dataset · **P2** · 8 d

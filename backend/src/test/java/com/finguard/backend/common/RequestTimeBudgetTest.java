@@ -1,6 +1,7 @@
 package com.finguard.backend.common;
 
 import com.finguard.backend.common.error.GlobalExceptionHandler;
+import com.finguard.backend.intelligence.events.MonthlySummaryService;
 import com.finguard.backend.ledger.transactions.TransactionService;
 import com.finguard.backend.privacy.service.PrivacyService;
 import com.finguard.backend.support.IntegrationTest;
@@ -17,6 +18,9 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.method.annotation.ExceptionHandlerMethodResolver;
 
 import java.time.Duration;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -36,6 +40,9 @@ class RequestTimeBudgetTest extends IntegrationTest {
 
     @Autowired
     private Environment environment;
+
+    @Autowired
+    private MonthlySummaryService summaries;
 
     @Test
     void theApplicationShipsWithDatabaseBudgets() throws Exception {
@@ -76,6 +83,25 @@ class RequestTimeBudgetTest extends IntegrationTest {
                 PrivacyService.class.getMethod("executeHardDelete", String.class, String.class)}) {
             assertThat(method.getAnnotation(Transactional.class).timeout()).as(method.getName()).isEqualTo(120);
         }
+    }
+
+    @Test
+    void rebuildingTheSummaryMayWaitLongerThanARequestStatement() throws Exception {
+        CountDownLatch locked = new CountDownLatch(1);
+        CompletableFuture<Void> blocker = CompletableFuture.runAsync(() -> {
+            var longTransaction = new TransactionTemplate(transactionManager);
+            longTransaction.setTimeout(30);
+            longTransaction.executeWithoutResult(status -> {
+                jdbc.execute("lock table transactions in access exclusive mode");
+                locked.countDown();
+                jdbc.execute("select pg_sleep(2.5)"); // longer than the one-second budget of this test
+            });
+        });
+        assertThat(locked.await(10, TimeUnit.SECONDS)).isTrue();
+
+        summaries.rebuildAll(); // listing the whole ledger is bulk work
+
+        blocker.get(10, TimeUnit.SECONDS);
     }
 
     @Test

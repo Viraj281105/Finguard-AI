@@ -217,6 +217,9 @@ Loan interest rate is `numeric(10,4)` allowing up to 4 decimal places (e.g. 8.75
 | `V11__idempotency_keys.sql` | RFC/Stripe-style `idempotency_keys` table with unique user-key constraint and RLS pilot integration (S1-04). |
 | `V12__transactions_amount_check.sql` | Schema hardening: enforces `CHECK (amount > 0)` on `transactions` using zero-downtime two-phase `NOT VALID` + `VALIDATE` (S1-07). |
 
+`V13__analytics_monthly_summary.sql` (S2-05): schema `analytics`, table `monthly_summary` (primary key `user_id`,
+`month`; `user_id` references `users` with `ON DELETE CASCADE`; money `numeric(38,2)`; row-level security as in V10). Derived and rebuildable: never a source of truth.
+
 ## Expand/Contract and Zero-Downtime Migration Policy (S1-07, 09 §6)
 
 Every schema migration must adhere to the rolling-deployment-safe checklist:

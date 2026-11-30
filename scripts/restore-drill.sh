@@ -28,9 +28,9 @@ TABLES=$(docker exec "${CONTAINER}" psql -U "${DB_USER}" -d "${SOURCE_DB}" -Atc 
 
 for tbl in ${TABLES}; do
   SRC_SIG=$(docker exec "${CONTAINER}" psql -U "${DB_USER}" -d "${SOURCE_DB}" -Atc \
-    "SELECT count(*) || ':' || coalesce(md5(string_agg(t::text, '|' ORDER BY 1)), 'EMPTY') FROM (SELECT * FROM ${tbl} ORDER BY 1) t;")
+    "SELECT count(*) || ':' || coalesce(md5(string_agg(t::text, '|' ORDER BY t::text)), 'EMPTY') FROM ${tbl} t;")
   DST_SIG=$(docker exec "${CONTAINER}" psql -U "${DB_USER}" -d "${SCRATCH_DB}" -Atc \
-    "SELECT count(*) || ':' || coalesce(md5(string_agg(t::text, '|' ORDER BY 1)), 'EMPTY') FROM (SELECT * FROM ${tbl} ORDER BY 1) t;")
+    "SELECT count(*) || ':' || coalesce(md5(string_agg(t::text, '|' ORDER BY t::text)), 'EMPTY') FROM ${tbl} t;")
   if [[ "${SRC_SIG}" != "${DST_SIG}" ]]; then
     echo "CHECKSUM MISMATCH on table ${tbl}: source=${SRC_SIG} restored=${DST_SIG}" >&2
     exit 1

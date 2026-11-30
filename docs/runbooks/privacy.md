@@ -26,7 +26,7 @@ Because `V1__baseline.sql` and `V3__dated_idempotent_ledger.sql` define foreign 
 7. `DELETE FROM loans WHERE user_id = ?`
 8. `DELETE FROM investments WHERE user_id = ?`
 9. `DELETE FROM refresh_tokens WHERE user_id = ?`
-10. `DELETE FROM users WHERE id = ?`
+10. `DELETE FROM users WHERE id = ?` (cascades to the derived `analytics.monthly_summary` rows, S2-05)
 
 After the 10 deletes complete, `com.finguard.account.deleted` is written to `event_outbox` and delivered to `audit_log` under `tenant_hash`.
 
