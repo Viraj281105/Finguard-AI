@@ -54,3 +54,9 @@ All records are **Proposed** as of 2026-10-28; none is Accepted until the projec
 
 ## ADR-017 — Supply-chain controls are baseline, not optional
 **Context.** No scanning/SBOM/signing; one high advisory present **[V]**. **Decision.** Adopt Renovate, CodeQL, gitleaks, OSV/Trivy, Syft SBOM, cosign signing with provenance, SHA-pinned actions. **Alternatives.** Manual audits. **Trade-offs.** CI time (+3–5 min) and PR noise vs measurable risk reduction. **Revisit when** a tool's false-positive rate exceeds its value; swap tools, keep the controls.
+
+---
+
+## ADR-018 — Idempotency keys apply to an explicit list of creation endpoints and replay only successes [Accepted 2026-11-30]
+**Context.** The first implementation (S1-04) applied to every authenticated request carrying the header and cached 4xx responses. Verification showed it stored whole account exports and a fast hash of the password-bearing request, kept replay bodies after account deletion, replayed transient errors for 24 hours, left crashed requests locked, and buffered unbounded bodies. **Decision.** Protect only listed `POST` creation endpoints; store only `2xx` responses; release the claim otherwise; take over claims older than 5 minutes with a conditional update; cap keyed JSON bodies at 1 MB; delete stored keys with the account. **Alternatives.** Deny-list of sensitive paths (fails open for new endpoints); cache deterministic 4xx as some payment APIs do (needs per-status judgement). **Trade-offs.** A new creation endpoint must be added to the list to be protected. **Revisit when** a non-creation mutation needs the guarantee, or the result must be recorded atomically with the business write (KI-067).
+

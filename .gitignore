@@ -48,3 +48,6 @@ desktop.ini
 .backups/
 *.dump
 *.dump.sha256
+
+# Generated code-analysis output (large; summarised in docs/analysis/)
+docs/code-analysis/

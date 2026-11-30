@@ -33,6 +33,11 @@ Labels: see [README.md](README.md#status-vocabulary-used-in-every-document).
 > port binds to loopback by default, backup dumps are git-ignored and written `umask 077`, the OSV gate is blocking (KI-063 resolved
 > by Spring Boot 4.1.2 plus a beanutils override). Open: KI-064 (RLS residual risks), digest pinning of base images, branch protection.
 
+> **Stage 1 verification (2026-11-30).** The local S1-04 / S1-07 / S1-08 / S2-01 work was merged with `main` and verified. It corrects the
+> 2026-11-01 history row: **there is no per-request server timeout (KI-065) and S1-08 is partial (KI-066)**. Six idempotency defects were
+> found with failing tests and fixed (ADR-018); `V12` now runs outside a transaction so its two-phase validation works; a load-error
+> boundary covers lazily loaded pages. Details: [verification report](analysis/2026-11-30-stage1-verification.md).
+
 ## 1. Snapshot
 
 | | |

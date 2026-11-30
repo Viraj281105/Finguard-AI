@@ -27,6 +27,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 /**
  * HTTP filter intercepting mutating requests carrying {@code Idempotency-Key} (S1-04, 04 §3).
@@ -44,9 +45,23 @@ public class IdempotencyFilter extends OncePerRequestFilter {
     public static final String IDEMPOTENCY_KEY_HEADER = "Idempotency-Key";
     public static final String IDEMPOTENT_REPLAYED_HEADER = "Idempotent-Replayed";
     private static final int MAX_KEY_LENGTH = 255;
+    /** Creation requests are a few hundred bytes; anything bigger is refused before it is buffered. */
+    private static final int MAX_JSON_BODY_BYTES = 1024 * 1024;
+    /**
+     * The only requests the header applies to (docs/API.md). Everything else is passed through untouched on purpose:
+     * authentication and privacy requests carry passwords and tokens or return whole account exports, none of which may
+     * be written to the replay cache.
+     */
+    private static final Pattern PROTECTED_PATHS = Pattern.compile(
+            "^/api/(transactions|loans|investments|budgets|goals|goals/[^/]+/contributions|upload/csv)$");
 
     private final IdempotencyService idempotencyService;
     private final ObjectMapper objectMapper;
+
+    @Override
+    protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
+        return !"POST".equals(request.getMethod()) || !PROTECTED_PATHS.matcher(request.getRequestURI()).matches();
+    }
 
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request,
@@ -91,12 +106,13 @@ public class IdempotencyFilter extends OncePerRequestFilter {
             }
         } else {
             try {
-                CachedBodyHttpServletRequest cachedRequest = new CachedBodyHttpServletRequest(request);
+                CachedBodyHttpServletRequest cachedRequest =
+                        new CachedBodyHttpServletRequest(request, MAX_JSON_BODY_BYTES);
                 effectiveRequest = cachedRequest;
                 requestHash = computeJsonRequestHash(cachedRequest);
-            } catch (Exception e) {
-                log.debug("Failed to cache body for idempotency: {}", e.getMessage());
-                filterChain.doFilter(request, response);
+            } catch (CachedBodyHttpServletRequest.BodyTooLargeException e) {
+                sendError(response, HttpStatus.CONTENT_TOO_LARGE,
+                        "The request body is too large for a request with an Idempotency-Key");
                 return;
             }
         }
@@ -135,12 +151,12 @@ public class IdempotencyFilter extends OncePerRequestFilter {
                 byte[] bodyBytes = wrappedResponse.getContentAsByteArray();
                 String body = new String(bodyBytes, StandardCharsets.UTF_8);
 
+                // Only a success is replayed. Errors (validation, conflict, throttling, server faults) changed nothing,
+                // so the claim is released and the client may retry with the same key once the cause is gone.
                 if (status >= 200 && status < 300) {
                     idempotencyService.recordSuccess(userId, key, requestHash, status, body);
-                } else if (status >= 500) {
-                    idempotencyService.recordFailure(userId, key);
                 } else {
-                    idempotencyService.recordSuccess(userId, key, requestHash, status, body);
+                    idempotencyService.recordFailure(userId, key);
                 }
                 wrappedResponse.copyBodyToResponse();
             }

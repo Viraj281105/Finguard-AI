@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import LoadErrorBoundary from "./LoadErrorBoundary";
 import PrivateRoute from "./router/PrivateRoute";
 
 const LoginPage = lazy(() => import("../features/auth/LoginPage"));
@@ -23,24 +24,26 @@ function LoadingFallback() {
 export default function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<LoadingFallback />}>
-        <Routes>
-          {/* Public */}
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+      <LoadErrorBoundary>
+        <Suspense fallback={<LoadingFallback />}>
+          <Routes>
+            {/* Public */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
 
-          {/* Protected */}
-          <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
-          <Route path="/transactions" element={<PrivateRoute><TransactionsPage /></PrivateRoute>} />
-          <Route path="/budgets" element={<PrivateRoute><BudgetsGoalsPage /></PrivateRoute>} />
-          <Route path="/goals" element={<PrivateRoute><BudgetsGoalsPage /></PrivateRoute>} />
-          <Route path="/forecasting" element={<PrivateRoute><ForecastingPage /></PrivateRoute>} />
-          <Route path="/investments" element={<PrivateRoute><InvestmentsPage /></PrivateRoute>} />
-          <Route path="/loans" element={<PrivateRoute><LoansPage /></PrivateRoute>} />
+            {/* Protected */}
+            <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
+            <Route path="/transactions" element={<PrivateRoute><TransactionsPage /></PrivateRoute>} />
+            <Route path="/budgets" element={<PrivateRoute><BudgetsGoalsPage /></PrivateRoute>} />
+            <Route path="/goals" element={<PrivateRoute><BudgetsGoalsPage /></PrivateRoute>} />
+            <Route path="/forecasting" element={<PrivateRoute><ForecastingPage /></PrivateRoute>} />
+            <Route path="/investments" element={<PrivateRoute><InvestmentsPage /></PrivateRoute>} />
+            <Route path="/loans" element={<PrivateRoute><LoansPage /></PrivateRoute>} />
 
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Routes>
-      </Suspense>
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </Suspense>
+      </LoadErrorBoundary>
     </BrowserRouter>
   );
 }

@@ -3537,7 +3537,7 @@ header Referrer-Policy: strict-origin-when-cross-origin
 header Content-Security-Policy: default-src 'self'; frame-ancestors 'none';
 header Access-Control-Allow-Origin: http://localhost:5173
 header Access-Control-Allow-Credentials: true
-header Access-Control-Expose-Headers: X-Total-Count, X-Page, X-Page-Size, X-Total-Pages
+header Access-Control-Expose-Headers: X-Total-Count, X-Page, X-Page-Size, X-Total-Pages, Idempotent-Replayed
 body: [
   {
     "amount": 1450.75,
@@ -3899,7 +3899,7 @@ header Access-Control-Allow-Origin: http://localhost:5173
 header Access-Control-Allow-Methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
 header Access-Control-Allow-Headers: authorization, content-type
 header Access-Control-Allow-Credentials: true
-header Access-Control-Expose-Headers: X-Total-Count, X-Page, X-Page-Size, X-Total-Pages
+header Access-Control-Expose-Headers: X-Total-Count, X-Page, X-Page-Size, X-Total-Pages, Idempotent-Replayed
 body: <empty>
 
 ### DELETE /api/scenarios/{id}

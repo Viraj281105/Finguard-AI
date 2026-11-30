@@ -266,6 +266,8 @@ public class PrivacyService {
         deleted += jdbc.update("DELETE FROM loans WHERE user_id = ?", userId);
         deleted += jdbc.update("DELETE FROM investments WHERE user_id = ?", userId);
         deleted += jdbc.update("DELETE FROM refresh_tokens WHERE user_id = ?", userId);
+        // Cached replay bodies (S1-04) are copies of the user's data; the table has no foreign key to users.
+        deleted += jdbc.update("DELETE FROM idempotency_keys WHERE user_id = ?", userId);
         deleted += jdbc.update("DELETE FROM users WHERE id = ?", userId);
 
         Instant deletedAt = Instant.now(clock);

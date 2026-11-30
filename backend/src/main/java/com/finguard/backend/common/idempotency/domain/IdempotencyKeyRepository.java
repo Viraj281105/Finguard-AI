@@ -17,5 +17,11 @@ public interface IdempotencyKeyRepository extends JpaRepository<IdempotencyKeyEn
     @Modifying
     @Query("DELETE FROM IdempotencyKeyEntity e WHERE e.expiresAt < :cutoff")
     int deleteByExpiresAtBefore(@Param("cutoff") Instant cutoff);
+
+    @Modifying
+    @Query("UPDATE IdempotencyKeyEntity e SET e.createdAt = :now, e.expiresAt = :expiresAt "
+            + "WHERE e.id = :id AND e.status = 'PROCESSING' AND e.createdAt < :staleBefore")
+    int reclaimStale(@Param("id") String id, @Param("now") Instant now,
+                     @Param("staleBefore") Instant staleBefore, @Param("expiresAt") Instant expiresAt);
 }
 

@@ -26,6 +26,11 @@ public class IdempotencyService {
     public static final Duration DEFAULT_TTL = Duration.ofHours(24);
     private static final int MAX_WAIT_ATTEMPTS = 50; // 50 * 100ms = 5 seconds
     private static final long WAIT_INTERVAL_MS = 100L;
+    /**
+     * A claim still {@code PROCESSING} after this long belongs to a request that died (crash, restart): the same request
+     * may take it over. Chosen far above the time any of the protected creation requests takes.
+     */
+    static final Duration STALE_CLAIM = Duration.ofMinutes(5);
 
     private final IdempotencyKeyRepository repository;
     private final Clock clock;
@@ -69,18 +74,18 @@ public class IdempotencyService {
             }
 
             Optional<IdempotencyKeyEntity> existing = findKey(userId, key);
-            if (existing.isPresent()) {
-                IdempotencyKeyEntity entity = existing.get();
-                if ("COMPLETED".equals(entity.getStatus())) {
-                    if (!entity.getRequestHash().equals(requestHash)) {
-                        return IdempotencyResult.mismatch("Idempotency key was previously used with a different request payload");
-                    }
-                    return IdempotencyResult.replay(entity.getResponseStatus(), entity.getResponseBody());
-                } else if ("FAILED".equals(entity.getStatus())) {
-                    if (tryReclaim(userId, key, requestHash, now)) {
-                        return IdempotencyResult.newExecution();
-                    }
+            if (existing.isEmpty()) {
+                // The first request failed and released the claim: try to take it.
+                IdempotencyResult retry = tryInsertOrGet(userId, key, requestHash, Instant.now(clock));
+                if (!retry.isConflict()) {
+                    return retry;
                 }
+            } else if ("COMPLETED".equals(existing.get().getStatus())) {
+                IdempotencyKeyEntity entity = existing.get();
+                if (!entity.getRequestHash().equals(requestHash)) {
+                    return IdempotencyResult.mismatch("Idempotency key was previously used with a different request payload");
+                }
+                return IdempotencyResult.replay(entity.getResponseStatus(), entity.getResponseBody());
             }
         }
 
@@ -100,7 +105,17 @@ public class IdempotencyService {
                     }
                     return IdempotencyResult.replay(entity.getResponseStatus(), entity.getResponseBody());
                 } else if ("PROCESSING".equals(entity.getStatus())) {
-                    return IdempotencyResult.conflict("Key currently in processing");
+                    Instant staleBefore = now.minus(STALE_CLAIM);
+                    if (!entity.getCreatedAt().isBefore(staleBefore)) {
+                        return IdempotencyResult.conflict("Key currently in processing");
+                    }
+                    if (!entity.getRequestHash().equals(requestHash)) {
+                        return IdempotencyResult.mismatch("Idempotency key was previously used with a different request payload");
+                    }
+                    // Conditional update: of several callers that see the stale claim, exactly one wins it.
+                    return repository.reclaimStale(entity.getId(), now, staleBefore, now.plus(DEFAULT_TTL)) == 1
+                            ? IdempotencyResult.newExecution()
+                            : IdempotencyResult.conflict("Key currently in processing");
                 } else {
                     entity.setStatus("PROCESSING");
                     entity.setRequestHash(requestHash);
@@ -132,23 +147,6 @@ public class IdempotencyService {
 
     public Optional<IdempotencyKeyEntity> findKey(String userId, String key) {
         return requiresNewTx.execute(status -> repository.findByUserIdAndIdempotencyKey(userId, key));
-    }
-
-    public boolean tryReclaim(String userId, String key, String requestHash, Instant now) {
-        Boolean success = requiresNewTx.execute(status -> {
-            Optional<IdempotencyKeyEntity> opt = repository.findByUserIdAndIdempotencyKey(userId, key);
-            if (opt.isPresent() && "FAILED".equals(opt.get().getStatus())) {
-                IdempotencyKeyEntity entity = opt.get();
-                entity.setStatus("PROCESSING");
-                entity.setRequestHash(requestHash);
-                entity.setCreatedAt(now);
-                entity.setExpiresAt(now.plus(DEFAULT_TTL));
-                repository.saveAndFlush(entity);
-                return true;
-            }
-            return false;
-        });
-        return Boolean.TRUE.equals(success);
     }
 
     public void recordSuccess(String userId, String key, String requestHash, int responseStatus, String responseBody) {
