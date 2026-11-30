@@ -74,6 +74,7 @@ Spring Boot reads **environment variables**; it does not read `.env`. Docker Com
 | `JWT_EXPIRATION_MS` / `JWT_REFRESH_EXPIRATION_MS` | backend | 900000 (15 min) / 604800000 (7 d) | |
 | `CORS_ALLOWED_ORIGINS` | backend | `http://localhost:5173` | comma-separated |
 | `AI_SERVICE_URL` | backend | `http://localhost:8000` | Compose network name would be `http://ai:8000` |
+| `APP_TRANSACTION_TIMEOUT` / `APP_QUERY_TIMEOUT` | backend | `20s` / `15s` | Longest a transaction, and a statement outside one, may take; expiry answers `503` |
 | `POSTGRES_DB` / `_USER` / `_PASSWORD` / `_HOST_PORT` | Compose | `finguard` / `finguard_user` / `finguard_pass` / `5433` | |
 | `AI_HOST_PORT`, `AI_LOG_LEVEL` | Compose / AI service | `8000`, `INFO` | |
 | `VITE_API_BASE_URL` | frontend | `http://localhost:8080/api` | put in `frontend/.env.local`; see [`frontend/.env.example`](../frontend/.env.example) |

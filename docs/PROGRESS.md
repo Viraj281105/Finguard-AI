@@ -38,6 +38,10 @@ Labels: see [README.md](README.md#status-vocabulary-used-in-every-document).
 > found with failing tests and fixed (ADR-018); `V12` now runs outside a transaction so its two-phase validation works; a load-error
 > boundary covers lazily loaded pages. Details: [verification report](analysis/2026-11-30-stage1-verification.md).
 
+> **Stage 1 gaps (2026-11-30).** Database time budgets (KI-065), the web app now sends idempotency keys (KI-067), Playwright and axe
+> browser tests added to CI, unlabeled dialog fields fixed, TypeScript 7 trialled and deferred (ADR-019). Open: serious colour-contrast
+> findings (KI-068) and the first hosted run of the browser tests (KI-066).
+
 ## 1. Snapshot
 
 | | |

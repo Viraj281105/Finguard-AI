@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import ErrorBanner from "../../../shared/components/ErrorBanner";
 import { formatCurrency } from "../../../shared/utils/format";
 import { goalAPI } from "../api";
@@ -15,6 +15,7 @@ export default function AddContributionModal({
   onClose,
   onAdded,
 }: AddContributionModalProps) {
+  const fieldId = useId();
   const [amount, setAmount] = useState<string>("");
   const [date, setDate] = useState<string>(
     new Date().toISOString().split("T")[0]
@@ -87,10 +88,10 @@ export default function AddContributionModal({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor={`${fieldId}-1`} className="block text-xs font-semibold text-slate-700 mb-1">
               Contribution Amount (₹)
             </label>
-            <input
+            <input id={`${fieldId}-1`}
               type="number"
               step="0.01"
               min="0.01"
@@ -103,10 +104,10 @@ export default function AddContributionModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor={`${fieldId}-2`} className="block text-xs font-semibold text-slate-700 mb-1">
               Contribution Date
             </label>
-            <input
+            <input id={`${fieldId}-2`}
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
@@ -116,10 +117,10 @@ export default function AddContributionModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor={`${fieldId}-3`} className="block text-xs font-semibold text-slate-700 mb-1">
               Note (Optional)
             </label>
-            <input
+            <input id={`${fieldId}-3`}
               type="text"
               placeholder="e.g. Monthly salary savings deposit"
               value={note}

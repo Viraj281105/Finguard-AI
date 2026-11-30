@@ -1,4 +1,5 @@
 import { apiClient } from "../../shared/api/client";
+import { postOnce } from "../../shared/api/idempotency";
 import type { Investment, InvestmentInput } from "./types";
 
 export const investmentAPI = {
@@ -8,7 +9,7 @@ export const investmentAPI = {
     apiClient.get<Investment>(`/investments/${id}`).then((r) => r.data),
 
   create: (input: InvestmentInput) =>
-    apiClient.post<Investment>("/investments", input).then((r) => r.data),
+    postOnce<Investment>("/investments", input).then((r) => r.data),
 
   update: (id: string, input: InvestmentInput) =>
     apiClient.put<Investment>(`/investments/${id}`, input).then((r) => r.data),

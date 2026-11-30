@@ -1,4 +1,5 @@
 import { apiClient } from "../../shared/api/client";
+import { postOnce } from "../../shared/api/idempotency";
 import type { UploadStatus } from "./types";
 
 export const uploadAPI = {
@@ -6,11 +7,12 @@ export const uploadAPI = {
   uploadCsv: (file: File) => {
     const formData = new FormData();
     formData.append("file", file);
-    return apiClient
-      .post<UploadStatus>("/upload/csv", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      })
-      .then((r) => r.data);
+    return postOnce<UploadStatus>(
+      "/upload/csv",
+      formData,
+      { headers: { "Content-Type": "multipart/form-data" } },
+      `${file.name}:${file.size}:${file.lastModified}`,
+    ).then((r) => r.data);
   },
 
   /** Current state of an import job; poll until it is COMPLETED or FAILED. */
