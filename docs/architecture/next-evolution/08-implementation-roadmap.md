@@ -184,7 +184,7 @@ Order: S1-01 → S1-02 → S1-03 → S1-09 → S1-05 → S1-06 → S1-04 → S1-
 **Gate:** Stage 1 exit criteria met (events, observability, evaluation harness). **Exit criteria:** Go reconciler running nightly with zero delta; Airflow pilot with ≥ 4 DAGs and isolation tests; streaming requirement *measured*, decision recorded.
 Order: S2-01 → S2-05 → S2-02 → S2-04 → S2-03 → S2-07; S2-06 and S2-08 only if their gates fire.
 
-### S2-01 — Ingestion benchmark and extraction gate · **P1** · 4 d
+### S2-01 — Ingestion benchmark and extraction gate · **P1** · 4 d [Completed]
 * **Problem:** "should ingestion move to Go?" is unmeasured. **Evidence:** only an audit figure (10,000 rows/9.9 s **[H]**). **Proposal:** Project A gate. **Dependencies:** S1-01. **Acceptance:** reproducible report; ADR-005 either records "no extraction, numbers X" or authorises S2-06. **Tests:** k6/Go harness, synthetic statements, 1×/10×/100×. **Security:** synthetic data only. **Cost:** CI/laptop. **Rollback:** n/a. **Portfolio:** measurement culture. **DoD:** ADR merged.
 
 ### S2-05 — Analytics-refresh and review-metrics consumers · **P2** · 5 d

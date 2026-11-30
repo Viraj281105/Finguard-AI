@@ -90,6 +90,15 @@ public class FinGuardMetrics {
         }
     }
 
+    public void recordCategoryReviewed(String decision, String previousSource, boolean hasRule, boolean hasModel) {
+        Counter.builder("finguard.category.review.count")
+                .description("Transaction category reviews by decision and source")
+                .tag("decision", decision != null ? decision : "UNKNOWN")
+                .tag("source", previousSource != null ? previousSource : "NONE")
+                .register(registry)
+                .increment();
+    }
+
     public void setReconcilerDeltaPaise(long deltaPaise) {
         reconcilerDeltaPaise.set(Math.abs(deltaPaise));
     }
