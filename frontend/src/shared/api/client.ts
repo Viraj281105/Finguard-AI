@@ -10,7 +10,7 @@ export const apiClient = axios.create({
   withCredentials: true,
 });
 
-function randomHex(bytes: number): string {
+export function randomHex(bytes: number): string {
   const buf = new Uint8Array(bytes);
   if (typeof globalThis.crypto?.getRandomValues === "function") {
     globalThis.crypto.getRandomValues(buf);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import ErrorBanner from "../../../shared/components/ErrorBanner";
 import { goalAPI } from "../api";
 import type { Goal } from "../types";
@@ -11,6 +11,8 @@ interface AddGoalModalProps {
 
 export default function AddGoalModal({ editingGoal, onClose, onSaved }: AddGoalModalProps) {
   const isEditing = !!editingGoal;
+
+  const fieldId = useId();
 
   const [name, setName] = useState<string>(editingGoal?.name || "");
   const [description, setDescription] = useState<string>(editingGoal?.description || "");
@@ -87,10 +89,10 @@ export default function AddGoalModal({ editingGoal, onClose, onSaved }: AddGoalM
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor={`${fieldId}-1`} className="block text-xs font-semibold text-slate-700 mb-1">
               Goal Name
             </label>
-            <input
+            <input id={`${fieldId}-1`}
               type="text"
               placeholder="e.g. Emergency Fund, Vacation, Car Downpayment"
               value={name}
@@ -101,10 +103,10 @@ export default function AddGoalModal({ editingGoal, onClose, onSaved }: AddGoalM
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor={`${fieldId}-2`} className="block text-xs font-semibold text-slate-700 mb-1">
               Target Amount (₹)
             </label>
-            <input
+            <input id={`${fieldId}-2`}
               type="number"
               step="0.01"
               min="0.01"
@@ -117,10 +119,10 @@ export default function AddGoalModal({ editingGoal, onClose, onSaved }: AddGoalM
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor={`${fieldId}-3`} className="block text-xs font-semibold text-slate-700 mb-1">
               Target Date (Optional)
             </label>
-            <input
+            <input id={`${fieldId}-3`}
               type="date"
               value={targetDate}
               onChange={(e) => setTargetDate(e.target.value)}
@@ -132,10 +134,10 @@ export default function AddGoalModal({ editingGoal, onClose, onSaved }: AddGoalM
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor={`${fieldId}-4`} className="block text-xs font-semibold text-slate-700 mb-1">
               Description / Notes (Optional)
             </label>
-            <textarea
+            <textarea id={`${fieldId}-4`}
               rows={2}
               placeholder="e.g. 3 months of essential fixed living expenses"
               value={description}

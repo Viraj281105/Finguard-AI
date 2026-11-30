@@ -250,7 +250,7 @@ public class PrivacyService {
      * Emits {@code com.finguard.account.deleted} to the outbox so the append-only {@code audit_log}
      * retains an immutable, hashed-tenant record of the erasure without retaining any PII.
      */
-    @Transactional
+    @Transactional(timeout = 120) // bulk work: removes a whole ledger
     public int executeHardDelete(String userId, String mode) {
         return TenantContext.callAs(userId, () -> executeHardDeleteInternal(userId, mode));
     }

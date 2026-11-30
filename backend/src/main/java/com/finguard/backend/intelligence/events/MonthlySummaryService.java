@@ -27,6 +27,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MonthlySummaryService {
 
+    private static final int BULK_TIMEOUT_SECONDS = 120;
+
     private final JdbcTemplate jdbc;
     private final TransactionRepository transactions;
     private final AnalyticsService analytics;
@@ -70,11 +72,13 @@ public class MonthlySummaryService {
     public void rebuildAll() {
         record Key(String userId, YearMonth month) {
         }
-        List<Key> keys = TenantContext.callAsSystem(() -> jdbc.query("""
+        var listing = new TransactionTemplate(transactionManager);
+        listing.setTimeout(BULK_TIMEOUT_SECONDS); // reads the whole ledger: longer than the request budget
+        List<Key> keys = TenantContext.callAsSystem(() -> listing.execute(status -> jdbc.query("""
                 select user_id, to_char(txn_date, 'YYYY-MM') as month from transactions
                 union
                 select user_id, month from analytics.monthly_summary
-                """, (rs, n) -> new Key(rs.getString(1), YearMonth.parse(rs.getString(2).trim()))));
+                """, (rs, n) -> new Key(rs.getString(1), YearMonth.parse(rs.getString(2).trim())))));
         var each = new TransactionTemplate(transactionManager);
         for (Key key : keys) {
             each.executeWithoutResult(status -> refresh(key.userId(), key.month()));

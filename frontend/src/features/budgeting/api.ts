@@ -1,4 +1,5 @@
 import { apiClient } from "../../shared/api/client";
+import { postOnce } from "../../shared/api/idempotency";
 import type {
   Budget,
   CreateBudgetRequest,
@@ -27,7 +28,7 @@ export const budgetAPI = {
   },
 
   create: async (request: CreateBudgetRequest): Promise<Budget> => {
-    const res = await apiClient.post<Budget>("/budgets", request);
+    const res = await postOnce<Budget>("/budgets", request);
     return res.data;
   },
 
@@ -54,7 +55,7 @@ export const goalAPI = {
   },
 
   create: async (request: CreateGoalRequest): Promise<Goal> => {
-    const res = await apiClient.post<Goal>("/goals", request);
+    const res = await postOnce<Goal>("/goals", request);
     return res.data;
   },
 
@@ -68,7 +69,7 @@ export const goalAPI = {
   },
 
   addContribution: async (goalId: string, request: GoalContributionRequest): Promise<GoalContribution> => {
-    const res = await apiClient.post<GoalContribution>(`/goals/${goalId}/contributions`, request);
+    const res = await postOnce<GoalContribution>(`/goals/${goalId}/contributions`, request);
     return res.data;
   },
 

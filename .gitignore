@@ -51,3 +51,7 @@ desktop.ini
 
 # Generated code-analysis output (large; summarised in docs/analysis/)
 docs/code-analysis/
+
+# Playwright output
+frontend/test-results/
+frontend/playwright-report/
