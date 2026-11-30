@@ -118,12 +118,11 @@ class OutboxInboxAndEventSchemaTest extends IntegrationTest {
         Integer outboxAfterCommit = jdbc.queryForObject(
                 "SELECT count(*) FROM event_outbox WHERE tenant = ? AND event_type = ?",
                 Integer.class, tenantTag, DomainEventEnvelope.TYPE_LEDGER_PERIOD_CHANGED);
-        Integer auditAfterCommit = jdbc.queryForObject(
-                "SELECT count(*) FROM audit_log WHERE tenant_hash = ? AND event_type = ?",
-                Integer.class, tenantHash, DomainEventEnvelope.TYPE_LEDGER_PERIOD_CHANGED);
-
         assertThat(outboxAfterCommit).isEqualTo(1);
-        assertThat(auditAfterCommit).isEqualTo(1);
+        // Delivery runs on its own thread shortly after the commit.
+        await().atMost(Duration.ofSeconds(10)).untilAsserted(() -> assertThat(jdbc.queryForObject(
+                "SELECT count(*) FROM audit_log WHERE tenant_hash = ? AND event_type = ?",
+                Integer.class, tenantHash, DomainEventEnvelope.TYPE_LEDGER_PERIOD_CHANGED)).isEqualTo(1));
     }
 
     @Test
@@ -209,7 +208,8 @@ class OutboxInboxAndEventSchemaTest extends IntegrationTest {
                 List.of(failingConsumer),
                 new com.finguard.backend.common.observability.FinGuardMetrics(new io.micrometer.core.instrument.simple.SimpleMeterRegistry()),
                 transactionManager,
-                true
+                true,
+                Runnable::run
         );
 
         UUID failingEventId = DomainEventEnvelope.uuidV7();

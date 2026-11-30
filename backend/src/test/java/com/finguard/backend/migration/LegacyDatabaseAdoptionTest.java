@@ -56,7 +56,9 @@ class LegacyDatabaseAdoptionTest {
 
             List<Map<String, Object>> history = jdbc.queryForList(
                     "select version, type, success from flyway_schema_history order by installed_rank");
-            assertThat(history).hasSize(12);
+            assertThat(history).hasSize(13);
+            assertThat(history.get(12)).containsEntry("version", "13").containsEntry("type", "SQL")
+                    .containsEntry("success", true);
             assertThat(history.get(0)).containsEntry("version", "1").containsEntry("type", "BASELINE")
                     .containsEntry("success", true);
             assertThat(history.get(1)).containsEntry("version", "2").containsEntry("type", "SQL")

@@ -55,6 +55,9 @@ services:
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
       AI_SERVICE_URL: http://ai:8000
       AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:-}
+      # Derived monthly figures (docs/runbooks/event-replay.md).
+      ANALYTICS_REFRESH_ENABLED: ${ANALYTICS_REFRESH_ENABLED:-true}
+      ANALYTICS_REFRESH_REBUILD_ON_START: ${ANALYTICS_REFRESH_REBUILD_ON_START:-false}
       MANAGEMENT_SERVER_PORT: 8081
       MANAGEMENT_SERVER_ADDRESS: 0.0.0.0
       # The frontend container (nginx) is the only client of the API on the container network and forwards the real client

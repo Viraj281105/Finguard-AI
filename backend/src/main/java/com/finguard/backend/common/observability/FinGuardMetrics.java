@@ -90,11 +90,14 @@ public class FinGuardMetrics {
         }
     }
 
-    public void recordCategoryReviewed(String decision, String previousSource, boolean hasRule, boolean hasModel) {
+    /** Tags are bounded: the rule family (the part of a rule id before the first dot), not the individual rule. */
+    public void recordCategoryReviewed(String decision, String previousSource, String ruleId, String modelVersion) {
         Counter.builder("finguard.category.review.count")
-                .description("Transaction category reviews by decision and source")
+                .description("Transaction category reviews by decision, previous source, rule family and rules version")
                 .tag("decision", decision != null ? decision : "UNKNOWN")
                 .tag("source", previousSource != null ? previousSource : "NONE")
+                .tag("rule_family", ruleId != null ? ruleId.split("\\.", 2)[0] : "none")
+                .tag("model_version", modelVersion != null ? modelVersion : "none")
                 .register(registry)
                 .increment();
     }
