@@ -62,7 +62,7 @@ export default function GoalContributionsModal({
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 text-lg leading-none p-1"
+            className="text-slate-500 hover:text-slate-600 text-lg leading-none p-1"
           >
             ✕
           </button>
@@ -78,7 +78,7 @@ export default function GoalContributionsModal({
           ) : !detail || detail.contributions.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-sm font-semibold text-slate-700">No contributions recorded yet</p>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 Record savings deposits toward this goal to track your milestone progress.
               </p>
             </div>
@@ -105,7 +105,7 @@ export default function GoalContributionsModal({
                 <button
                   onClick={() => handleDelete(c.id)}
                   disabled={deletingId === c.id}
-                  className="text-xs text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-colors"
+                  className="text-xs text-slate-500 hover:text-rose-700 p-1.5 rounded-lg hover:bg-rose-50 transition-colors"
                   title="Remove contribution"
                 >
                   {deletingId === c.id ? "Removing..." : "Remove"}
@@ -117,7 +117,7 @@ export default function GoalContributionsModal({
 
         {/* Disclaimer footer */}
         <div className="pt-3 border-t border-slate-100">
-          <p className="text-[11px] text-slate-400 italic mb-3">
+          <p className="text-[11px] text-slate-500 italic mb-3">
             {detail?.disclaimer ||
               "Goal contributions are tracked for planning purposes and do not represent verified bank balances or automated account transfers."}
           </p>

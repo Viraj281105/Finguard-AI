@@ -19,7 +19,7 @@ export default function RecentTransactionRow({ tx }: { tx: Transaction }) {
         </div>
         <div className="truncate">
           <p className="text-sm font-semibold text-slate-900 truncate">{tx.title}</p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             {formatDate(tx.date)} · {categoryLabel(tx.category)}
           </p>
         </div>
@@ -27,7 +27,7 @@ export default function RecentTransactionRow({ tx }: { tx: Transaction }) {
 
       <span
         className={`text-sm font-bold flex-shrink-0 ml-4 ${
-          isIncome ? "text-emerald-600" : "text-slate-800"
+          isIncome ? "text-emerald-700" : "text-slate-800"
         }`}
       >
         {isIncome ? "+" : "-"}

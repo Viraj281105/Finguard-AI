@@ -67,7 +67,7 @@ export default function AddContributionModal({
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 text-lg leading-none p-1"
+            className="text-slate-500 hover:text-slate-600 text-lg leading-none p-1"
           >
             ✕
           </button>
@@ -75,11 +75,11 @@ export default function AddContributionModal({
 
         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/60 mb-4 flex justify-between text-xs">
           <div>
-            <span className="text-slate-400 text-[10px]">Current Progress</span>
+            <span className="text-slate-500 text-[10px]">Current Progress</span>
             <p className="font-bold text-slate-800 mt-0.5">{formatCurrency(goal.currentAmount)}</p>
           </div>
           <div className="text-right">
-            <span className="text-slate-400 text-[10px]">Target Goal</span>
+            <span className="text-slate-500 text-[10px]">Target Goal</span>
             <p className="font-bold text-slate-900 mt-0.5">{formatCurrency(goal.targetAmount)}</p>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function AddContributionModal({
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 disabled:opacity-50 rounded-xl transition-colors shadow-2xs"
+              className="px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 disabled:opacity-50 rounded-xl transition-colors shadow-2xs"
             >
               {loading ? "Recording..." : "Record Contribution"}
             </button>

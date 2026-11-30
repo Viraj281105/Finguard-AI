@@ -102,7 +102,7 @@ export default function ForecastingPage() {
           <div className="flex items-center gap-2.5">
             <span className="text-xl" aria-hidden="true">🛡️</span>
             <span className="font-bold text-lg tracking-tight text-slate-900">
-              Fin<span className="text-sky-600">Guard</span>
+              Fin<span className="text-sky-700">Guard</span>
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-1 sm:gap-2">
@@ -119,7 +119,7 @@ export default function ForecastingPage() {
               </Link>
             ))}
             <button type="button" onClick={handleLogout}
-              className="ml-2 px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors">
+              className="ml-2 px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-rose-700 rounded-lg hover:bg-rose-50 transition-colors">
               Sign out
             </button>
           </div>
@@ -175,7 +175,7 @@ export default function ForecastingPage() {
                         A projection needs at least {d.history.minMonthsLimited} complete calendar months with income or spending. Until then
                         FinGuard shows what has been recorded and projects nothing, rather than guessing.
                       </p>
-                      <Link to="/dashboard" className="inline-block mt-3 px-4 py-2 bg-amber-600 text-white text-xs font-semibold rounded-xl hover:bg-amber-700">
+                      <Link to="/dashboard" className="inline-block mt-3 px-4 py-2 bg-amber-700 text-white text-xs font-semibold rounded-xl hover:bg-amber-800">
                         Import a bank statement
                       </Link>
                     </div>

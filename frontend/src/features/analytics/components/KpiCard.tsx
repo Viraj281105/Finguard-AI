@@ -20,7 +20,7 @@ export default function KpiCard({
   caveat,
   badge,
 }: KpiCardProps) {
-  let changeColor = "text-slate-500 bg-slate-100";
+  let changeColor = "text-slate-600 bg-slate-100";
   let changeArrow = "";
 
   if (changePct !== undefined && changePct !== null) {
@@ -58,7 +58,7 @@ export default function KpiCard({
         )}
         {sub && <span className="text-slate-500">{sub}</span>}
         {changePct !== undefined && changePct !== null && (
-          <span className="text-slate-400 text-[11px]">{changeLabel}</span>
+          <span className="text-slate-500 text-[11px]">{changeLabel}</span>
         )}
       </div>
 

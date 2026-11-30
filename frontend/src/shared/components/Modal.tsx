@@ -32,7 +32,7 @@ export function ModalShell({
           <button
             onClick={onClose}
             aria-label="Close"
-            className="text-white/30 hover:text-white transition-colors text-xl leading-none"
+            className="text-white/50 hover:text-white transition-colors text-xl leading-none"
           >
             ✕
           </button>
@@ -56,9 +56,9 @@ export function Field({
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="block text-xs text-white/40 mb-1.5 uppercase tracking-widest">
+      <label htmlFor={id} className="block text-xs text-white/50 mb-1.5 uppercase tracking-widest">
         {label}
-        {hint && <span className="text-white/20 normal-case"> — {hint}</span>}
+        {hint && <span className="text-white/50 normal-case"> — {hint}</span>}
       </label>
       {children(id)}
     </div>
@@ -82,7 +82,7 @@ export function FormActions({
       <button
         type="button"
         onClick={onCancel}
-        className="flex-1 py-3 rounded-xl text-sm text-white/40 hover:text-white border border-white/[0.08]
+        className="flex-1 py-3 rounded-xl text-sm text-white/50 hover:text-white border border-white/[0.08]
                    hover:border-white/20 transition-all"
       >
         Cancel

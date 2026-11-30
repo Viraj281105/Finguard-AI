@@ -31,5 +31,5 @@ export const ACCENT_STYLES: Record<
 /** Class names shared by every text/number/date/select control in the add-forms. */
 export function inputClass(accent: Accent, variant: "input" | "select" = "input"): string {
   const background = variant === "select" ? "bg-[#0f1117]" : "bg-white/[0.04]";
-  return `w-full ${background} border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none ${ACCENT_STYLES[accent].focusBorder} transition-colors`;
+  return `w-full ${background} border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder-white/50 focus:outline-none ${ACCENT_STYLES[accent].focusBorder} transition-colors`;
 }

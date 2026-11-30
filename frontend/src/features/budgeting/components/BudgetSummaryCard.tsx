@@ -28,7 +28,7 @@ export default function BudgetSummaryCard({
           </div>
           <button
             onClick={onSetOverallBudget}
-            className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-colors shadow-2xs"
+            className="px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-xl transition-colors shadow-2xs"
           >
             + Set Overall Budget
           </button>

@@ -49,14 +49,14 @@ export default function CategoryBudgetCard({ item, onEdit, onDelete }: CategoryB
         <div className="flex items-center gap-1">
           <button
             onClick={() => onEdit(item)}
-            className="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors text-xs font-medium"
+            className="p-1 text-slate-500 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors text-xs font-medium"
             title="Edit Budget"
           >
             Edit
           </button>
           <button
             onClick={() => onDelete(item.budgetId)}
-            className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors text-xs font-medium"
+            className="p-1 text-slate-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-colors text-xs font-medium"
             title="Delete Budget"
           >
             Delete
@@ -84,17 +84,17 @@ export default function CategoryBudgetCard({ item, onEdit, onDelete }: CategoryB
 
       <div className="flex justify-between items-center text-xs pt-2 border-t border-slate-100">
         <div>
-          <span className="text-slate-400 text-[10px]">Actual Outflow</span>
+          <span className="text-slate-500 text-[10px]">Actual Outflow</span>
           <p className="font-bold text-slate-800">{formatCurrency(actualSpend)}</p>
         </div>
         <div className="text-right">
-          <span className="text-slate-400 text-[10px]">Budget Cap</span>
+          <span className="text-slate-500 text-[10px]">Budget Cap</span>
           <p className="font-bold text-slate-900">{formatCurrency(budgetedAmount)}</p>
         </div>
       </div>
 
       {transactionCount > 0 && (
-        <div className="mt-2 text-[10px] text-slate-400 text-right">
+        <div className="mt-2 text-[10px] text-slate-500 text-right">
           {transactionCount} {transactionCount === 1 ? "transaction" : "transactions"}
         </div>
       )}

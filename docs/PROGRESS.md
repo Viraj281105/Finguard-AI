@@ -42,6 +42,10 @@ Labels: see [README.md](README.md#status-vocabulary-used-in-every-document).
 > browser tests added to CI, unlabeled dialog fields fixed, TypeScript 7 trialled and deferred (ADR-019). Open: serious colour-contrast
 > findings (KI-068) and the first hosted run of the browser tests (KI-066).
 
+> **Accessibility pass (KI-068, 2026-11-30).** Colour contrast and one button label fixed across both the light and dark
+> pages; the browser tests cover more screens and now fail on serious violations (they reported 262 findings before the
+> fix and none after). Colour rules are noted in `frontend/src/index.css`.
+
 ## 1. Snapshot
 
 | | |

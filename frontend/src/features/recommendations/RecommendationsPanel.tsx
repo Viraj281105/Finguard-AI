@@ -29,7 +29,7 @@ function Item({ rec }: { rec: Recommendation }) {
           {rec.estimatedMonthlyImpact !== null && (
             <span className="text-[11px] text-slate-500">about {formatCurrency(rec.estimatedMonthlyImpact)} a month</span>
           )}
-          <span aria-hidden="true" className="text-slate-400 text-xs group-open:rotate-90 transition-transform">▸</span>
+          <span aria-hidden="true" className="text-slate-500 text-xs group-open:rotate-90 transition-transform">▸</span>
         </summary>
         <div className="px-4 pb-4 space-y-3 text-xs text-slate-700">
           <p>{rec.explanation}</p>

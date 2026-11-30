@@ -247,7 +247,7 @@ export default function ScenarioSimulatorCard({
                   </select>
                   <input aria-label="Category change value" type="number" step="any" className={inputCls} placeholder={r.type === "PERCENTAGE" ? "-20" : "-2000"}
                     value={r.value} onChange={(e) => setCatRows((rows) => rows.map((x) => (x.key === r.key ? { ...x, value: e.target.value } : x)))} />
-                  <button type="button" aria-label="Remove category change" className="text-slate-400 hover:text-rose-600 px-1"
+                  <button type="button" aria-label="Remove category change" className="text-slate-500 hover:text-rose-700 px-1"
                     onClick={() => setCatRows((rows) => rows.filter((x) => x.key !== r.key))}>✕</button>
                 </div>
               ))}
@@ -271,7 +271,7 @@ export default function ScenarioSimulatorCard({
                     <option value="">No category</option>
                     {spendingCats.map((c) => <option key={c.category} value={c.category}>{c.label}</option>)}
                   </select>
-                  <button type="button" aria-label="Remove new expense" className="text-slate-400 hover:text-rose-600 px-1"
+                  <button type="button" aria-label="Remove new expense" className="text-slate-500 hover:text-rose-700 px-1"
                     onClick={() => setAdded((rows) => rows.filter((x) => x.key !== r.key))}>✕</button>
                 </div>
               ))}
@@ -313,7 +313,7 @@ export default function ScenarioSimulatorCard({
                       placeholder={r.action === "PREPAY" ? "₹ extra, once" : "₹ new EMI"} value={r.amount}
                       onChange={(e) => setLoanRows((rows) => rows.map((x) => (x.key === r.key ? { ...x, amount: e.target.value } : x)))} />
                   )}
-                  <button type="button" aria-label="Remove loan change" className="text-slate-400 hover:text-rose-600 px-1"
+                  <button type="button" aria-label="Remove loan change" className="text-slate-500 hover:text-rose-700 px-1"
                     onClick={() => setLoanRows((rows) => rows.filter((x) => x.key !== r.key))}>✕</button>
                 </div>
               ))}
@@ -343,7 +343,7 @@ export default function ScenarioSimulatorCard({
                   </select>
                   <input aria-label="One-time amount" type="number" min="0" step="any" className={inputCls} placeholder="₹" value={r.amount}
                     onChange={(e) => setItemRows((rows) => rows.map((x) => (x.key === r.key ? { ...x, amount: e.target.value } : x)))} />
-                  <button type="button" aria-label="Remove one-time item" className="text-slate-400 hover:text-rose-600 px-1"
+                  <button type="button" aria-label="Remove one-time item" className="text-slate-500 hover:text-rose-700 px-1"
                     onClick={() => setItemRows((rows) => rows.filter((x) => x.key !== r.key))}>✕</button>
                 </div>
               ))}
@@ -392,7 +392,7 @@ export default function ScenarioSimulatorCard({
                     <th scope="row" className="py-2 pr-3 font-semibold text-slate-900">{label}</th>
                     <td className="py-2 pr-3 text-right">{b === null ? "—" : formatCurrency(b)}</td>
                     <td className="py-2 pr-3 text-right font-semibold">{s === null ? "—" : formatCurrency(s)}</td>
-                    <td className={`py-2 text-right font-semibold ${d === null ? "text-slate-400" : d === 0 ? "text-slate-500" : (label === "Spending" ? d < 0 : d > 0) ? "text-emerald-600" : "text-rose-600"}`}>
+                    <td className={`py-2 text-right font-semibold ${d === null ? "text-slate-500" : d === 0 ? "text-slate-500" : (label === "Spending" ? d < 0 : d > 0) ? "text-emerald-700" : "text-rose-700"}`}>
                       {d === null ? "—" : signed(d, formatCurrency)}
                     </td>
                   </tr>
@@ -448,7 +448,7 @@ export default function ScenarioSimulatorCard({
                         <td className="py-2 pr-3 text-right">{formatCurrency(e.estimatedOutstandingBalance)}</td>
                         <td className="py-2 pr-3 text-right">{e.baselineMonthsToPayoff} → {e.scenarioMonthsToPayoff}</td>
                         <td className="py-2 pr-3 text-right">{signed(e.cashOutInHorizonChange, formatCurrency)}</td>
-                        <td className={`py-2 text-right font-semibold ${e.interestSaved >= 0 ? "text-emerald-600" : "text-rose-600"}`}>{signed(e.interestSaved, formatCurrency)}</td>
+                        <td className={`py-2 text-right font-semibold ${e.interestSaved >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{signed(e.interestSaved, formatCurrency)}</td>
                       </tr>
                     ))}
                   </tbody>

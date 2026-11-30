@@ -51,7 +51,7 @@ export const TREND: Record<Trend, { label: string; tone: string }> = {
   UPWARD: { label: "Rising", tone: "bg-rose-50 text-rose-700 border-rose-200" },
   DOWNWARD: { label: "Falling", tone: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   STABLE: { label: "Stable", tone: "bg-slate-100 text-slate-600 border-slate-200" },
-  NOT_ESTABLISHED: { label: "Trend not tested", tone: "bg-slate-100 text-slate-500 border-slate-200" },
+  NOT_ESTABLISHED: { label: "Trend not tested", tone: "bg-slate-100 text-slate-600 border-slate-200" },
 };
 
 export const VERDICT: Record<Verdict, string> = {

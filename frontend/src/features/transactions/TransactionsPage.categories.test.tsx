@@ -40,18 +40,18 @@ describe('transaction categories', () => {
     renderPage()
     await screen.findByText('Swiggy order')
 
-    const auto = screen.getByRole('button', { name: 'Change category for Swiggy order' })
+    const auto = screen.getByRole('button', { name: /: change category for Swiggy order$/ })
     expect(auto).toHaveTextContent('Dining')
     expect(auto.closest('td')).toHaveTextContent('Auto')
     expect(auto.closest('td')).not.toHaveTextContent('✓')
 
-    const confirmed = screen.getByRole('button', { name: 'Change category for Rent March' })
+    const confirmed = screen.getByRole('button', { name: /: change category for Rent March$/ })
     expect(confirmed).toHaveTextContent('Housing')
     expect(confirmed.closest('td')).toHaveTextContent('✓')
     expect(confirmed.closest('td')).toHaveTextContent('Confirmed by you')
     expect(confirmed.closest('td')).not.toHaveTextContent('Auto')
 
-    expect(screen.getByRole('button', { name: 'Change category for UPI-RAMESH' })).toHaveTextContent('Uncategorized')
+    expect(screen.getByRole('button', { name: /: change category for UPI-RAMESH$/ })).toHaveTextContent('Uncategorized')
   })
 
   it('shows a confidence percentage only when it is calibrated', async () => {
@@ -94,7 +94,7 @@ describe('transaction categories', () => {
     renderPage()
     await screen.findByText('Swiggy order')
 
-    await userEvent.click(screen.getByRole('button', { name: 'Change category for Swiggy order' }))
+    await userEvent.click(screen.getByRole('button', { name: /: change category for Swiggy order$/ }))
     const picker = screen.getByRole('combobox', { name: 'Category for Swiggy order' })
     const offered = within(picker).getAllByRole('option').map((o) => o.textContent)
     expect(offered).toContain('Groceries')
@@ -105,7 +105,7 @@ describe('transaction categories', () => {
     await userEvent.selectOptions(picker, 'GROCERIES')
 
     expect(transactionAPI.updateCategory).toHaveBeenCalledWith('2', 'GROCERIES')
-    const cell = (await screen.findByRole('button', { name: 'Change category for Swiggy order' })).closest('td')!
+    const cell = (await screen.findByRole('button', { name: /: change category for Swiggy order$/ })).closest('td')!
     expect(cell).toHaveTextContent('Groceries')
     expect(cell).toHaveTextContent('✓')
     expect(cell).not.toHaveTextContent('Auto')
@@ -130,11 +130,11 @@ describe('transaction categories', () => {
     renderPage()
     await screen.findByText('Swiggy order')
 
-    await userEvent.click(screen.getByRole('button', { name: 'Change category for Swiggy order' }))
+    await userEvent.click(screen.getByRole('button', { name: /: change category for Swiggy order$/ }))
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Category for Swiggy order' }), 'FEES')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the category')
-    expect(screen.getByRole('button', { name: 'Change category for Swiggy order' })).toHaveTextContent('Dining')
+    expect(screen.getByRole('button', { name: /: change category for Swiggy order$/ })).toHaveTextContent('Dining')
   })
 
   it('closes the picker with Escape without saving', async () => {
@@ -142,7 +142,7 @@ describe('transaction categories', () => {
     renderPage()
     await screen.findByText('Swiggy order')
 
-    await userEvent.click(screen.getByRole('button', { name: 'Change category for Swiggy order' }))
+    await userEvent.click(screen.getByRole('button', { name: /: change category for Swiggy order$/ }))
     await userEvent.keyboard('{Escape}')
 
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
@@ -254,6 +254,6 @@ describe('transaction categories', () => {
     renderPage()
     await screen.findByText('Odd')
 
-    expect(screen.getByRole('button', { name: 'Change category for Odd' })).toHaveTextContent('FUTURE_THING')
+    expect(screen.getByRole('button', { name: /: change category for Odd$/ })).toHaveTextContent('FUTURE_THING')
   })
 })

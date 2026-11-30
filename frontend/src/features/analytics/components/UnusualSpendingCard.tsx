@@ -47,7 +47,7 @@ export default function UnusualSpendingCard({ outliers }: UnusualSpendingCardPro
                 </span>
               </div>
               <p className="text-xs text-slate-600">{item.reason}</p>
-              <span className="text-[11px] text-slate-400 mt-0.5 block">
+              <span className="text-[11px] text-slate-500 mt-0.5 block">
                 {formatDate(item.date)} · Benchmark: {formatCurrency(item.benchmarkAmount)}
               </span>
             </div>

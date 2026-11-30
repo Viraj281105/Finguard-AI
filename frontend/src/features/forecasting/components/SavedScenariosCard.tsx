@@ -131,7 +131,7 @@ export default function SavedScenariosCard({ refreshKey }: { refreshKey: number 
                 <button type="button" disabled={busy === s.id} onClick={() => doRerun(s.id)}
                   className="text-xs font-semibold text-sky-700 hover:text-sky-900 disabled:text-slate-400" aria-label={`Re-run ${s.name}`}>Re-run now</button>
                 <button type="button" disabled={busy === s.id} onClick={() => doDelete(s.id)}
-                  className="text-xs font-semibold text-rose-600 hover:text-rose-800 disabled:text-slate-400" aria-label={`Delete ${s.name}`}>Delete</button>
+                  className="text-xs font-semibold text-rose-700 hover:text-rose-800 disabled:text-slate-400" aria-label={`Delete ${s.name}`}>Delete</button>
               </li>
             );
           })}

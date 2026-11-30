@@ -27,7 +27,7 @@ export default function ForecastSummaryStrip({ data }: { data: CashFlowForecast 
       <Tile label={`Projected spending (${n}M)`} value={formatCurrency(s.totalExpenses)} />
       <Tile label={`Projected net cash flow (${n}M)`}
         value={s.totalNet === null ? "Not projected" : signed(s.totalNet, formatCurrency)}
-        tone={s.totalNet === null ? "text-slate-500" : s.totalNet >= 0 ? "text-emerald-600" : "text-rose-600"}
+        tone={s.totalNet === null ? "text-slate-500" : s.totalNet >= 0 ? "text-emerald-700" : "text-rose-700"}
         note="Income minus spending: not a bank balance" />
       <Tile label="Projected savings rate"
         value={s.savingsRatePercent === null ? "Not projected" : `${s.savingsRatePercent.toFixed(1)}%`}

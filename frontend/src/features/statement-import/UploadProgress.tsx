@@ -49,7 +49,7 @@ export default function UploadProgress({ job, isDone }: { job: UploadStatus; isD
         <span className="text-2xl">{bankEmoji(job.bankName)}</span>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-white truncate">{job.originalFilename}</p>
-          <p className="text-xs text-white/40 mt-0.5">{job.bankName} Bank detected</p>
+          <p className="text-xs text-white/50 mt-0.5">{job.bankName} Bank detected</p>
         </div>
         <span
           className="text-xs font-semibold px-3 py-1 rounded-full"
@@ -60,7 +60,7 @@ export default function UploadProgress({ job, isDone }: { job: UploadStatus; isD
       </div>
 
       <div>
-        <div className="flex justify-between text-xs text-white/40 mb-2">
+        <div className="flex justify-between text-xs text-white/50 mb-2">
           <span>
             {isDone ? `${job.rowsProcessed} transactions imported` : "Processing transactions..."}
           </span>
@@ -142,7 +142,7 @@ export default function UploadProgress({ job, isDone }: { job: UploadStatus; isD
                     <div key={idx} className="text-rose-300 font-mono">
                       <span className="font-semibold text-rose-200">Line {err.rowNumber}:</span> {err.errorMessage}
                       {err.snippet && (
-                        <div className="text-white/40 truncate text-[11px] ml-2">"{err.snippet}"</div>
+                        <div className="text-white/50 truncate text-[11px] ml-2">"{err.snippet}"</div>
                       )}
                     </div>
                   ))}
@@ -167,7 +167,7 @@ export default function UploadProgress({ job, isDone }: { job: UploadStatus; isD
       {!isDone && (
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full border border-[#00d4ff]/40 border-t-[#00d4ff] animate-spin" />
-          <p className="text-xs text-white/30">Checking status...</p>
+          <p className="text-xs text-white/50">Checking status...</p>
         </div>
       )}
     </div>

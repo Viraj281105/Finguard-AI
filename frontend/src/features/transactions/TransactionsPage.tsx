@@ -175,21 +175,21 @@ export default function TransactionsPage() {
         <div className="mb-8 flex items-start justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Transactions</h1>
-            <p className="text-white/40 text-sm mt-1">{totalCount} total entries</p>
+            <p className="text-white/50 text-sm mt-1">{totalCount} total entries</p>
           </div>
           <div className="flex gap-3">
             <div
               className="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20"
               title="This page. Excludes transfers, card payments, investments and refunds."
             >
-              <p className="text-xs text-emerald-400/60 uppercase tracking-widest">Income · this page</p>
+              <p className="text-xs text-emerald-400 uppercase tracking-widest">Income · this page</p>
               <p className="text-sm font-semibold text-emerald-400">{formatCurrency(totalIncome)}</p>
             </div>
             <div
               className="px-4 py-2 rounded-xl bg-rose-500/10 border border-rose-500/20"
               title="This page. Excludes transfers, card payments, investments and refunds."
             >
-              <p className="text-xs text-rose-400/60 uppercase tracking-widest">Expenses · this page</p>
+              <p className="text-xs text-rose-400 uppercase tracking-widest">Expenses · this page</p>
               <p className="text-sm font-semibold text-rose-400">{formatCurrency(totalExpense)}</p>
             </div>
           </div>
@@ -201,7 +201,7 @@ export default function TransactionsPage() {
               key={f}
               onClick={() => handleFilterChange(f)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                filter === f ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
+                filter === f ? "bg-white/10 text-white" : "text-white/50 hover:text-white/70"
               }`}
             >
               {f.charAt(0) + f.slice(1).toLowerCase()}
@@ -217,7 +217,7 @@ export default function TransactionsPage() {
               aria-pressed={categoryFilter === f.id}
               onClick={() => handleCategoryFilterChange(f.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                categoryFilter === f.id ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
+                categoryFilter === f.id ? "bg-white/10 text-white" : "text-white/50 hover:text-white/70"
               }`}
             >
               {f.label}
@@ -260,7 +260,7 @@ export default function TransactionsPage() {
 
         <div className="rounded-2xl bg-[#0f1117] border border-white/[0.06] overflow-hidden">
           {filtered.length === 0 ? (
-            <div className="text-center py-16 text-white/30">
+            <div className="text-center py-16 text-white/50">
               <p className="text-4xl mb-3">📭</p>
               <p className="text-sm mb-4">No transactions found.</p>
               <AddButton accent="cyan" onClick={() => setShowModal(true)}>
@@ -272,11 +272,11 @@ export default function TransactionsPage() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-white/[0.06]">
-                    <th className="text-left px-6 py-4 text-xs text-white/30 uppercase tracking-widest font-medium">Title</th>
-                    <th className="text-left px-6 py-4 text-xs text-white/30 uppercase tracking-widest font-medium">Category</th>
-                    <th className="text-left px-6 py-4 text-xs text-white/30 uppercase tracking-widest font-medium">Type</th>
-                    <th className="text-right px-6 py-4 text-xs text-white/30 uppercase tracking-widest font-medium">Amount</th>
-                    <th className="text-right px-6 py-4 text-xs text-white/30 uppercase tracking-widest font-medium">Date</th>
+                    <th className="text-left px-6 py-4 text-xs text-white/50 uppercase tracking-widest font-medium">Title</th>
+                    <th className="text-left px-6 py-4 text-xs text-white/50 uppercase tracking-widest font-medium">Category</th>
+                    <th className="text-left px-6 py-4 text-xs text-white/50 uppercase tracking-widest font-medium">Type</th>
+                    <th className="text-right px-6 py-4 text-xs text-white/50 uppercase tracking-widest font-medium">Amount</th>
+                    <th className="text-right px-6 py-4 text-xs text-white/50 uppercase tracking-widest font-medium">Date</th>
                     <th className="px-6 py-4" />
                   </tr>
                 </thead>
@@ -292,7 +292,7 @@ export default function TransactionsPage() {
                             </span>
                           )}
                         </div>
-                        {tx.note && <p className="text-xs text-white/30 mt-0.5">{tx.note}</p>}
+                        {tx.note && <p className="text-xs text-white/50 mt-0.5">{tx.note}</p>}
                       </td>
                       <td className="px-6 py-4">
                         <CategoryCell
@@ -313,13 +313,13 @@ export default function TransactionsPage() {
                           {tx.type === "INCOME" ? "+" : "-"}{formatCurrency(tx.amount)}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right text-xs text-white/30">{formatDate(tx.date)}</td>
+                      <td className="px-6 py-4 text-right text-xs text-white/50">{formatDate(tx.date)}</td>
                       <td className="px-6 py-4 text-right">
                         <button
                           onClick={() => handleDelete(tx.id)}
                           disabled={deletingId === tx.id}
                           aria-label={`Delete ${tx.title}`}
-                          className="text-white/20 hover:text-rose-400 transition-colors text-sm disabled:opacity-40"
+                          className="text-white/50 hover:text-rose-400 transition-colors text-sm disabled:opacity-40"
                         >
                           {deletingId === tx.id ? "…" : "✕"}
                         </button>

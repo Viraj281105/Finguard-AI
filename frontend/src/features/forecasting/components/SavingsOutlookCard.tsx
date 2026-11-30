@@ -22,8 +22,8 @@ function Line({ data }: { data: SavingsProjection }) {
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto max-w-xl" role="img"
       aria-label={`Projected cumulative surplus reaches ${formatCurrency(pts[pts.length - 1].cumulativeNet)} after ${pts.length} months. Hypothetical, not a balance.`}>
       <line x1={l} y1={y(0)} x2={w - r} y2={y(0)} stroke="#cbd5e1" strokeDasharray="3 3" />
-      <text x={l - 6} y={y(0) + 3} textAnchor="end" fontSize="10" fill="#94a3b8">₹0</text>
-      <text x={l - 6} y={y(max) + 3} textAnchor="end" fontSize="10" fill="#94a3b8">{formatCurrency(max)}</text>
+      <text x={l - 6} y={y(0) + 3} textAnchor="end" fontSize="10" fill="#64748b">₹0</text>
+      <text x={l - 6} y={y(max) + 3} textAnchor="end" fontSize="10" fill="#64748b">{formatCurrency(max)}</text>
       <path d={path} fill="none" stroke="#0284c7" strokeWidth="2.5" strokeDasharray="6 4" />
       {pts.map((p, i) => (
         <g key={p.month}>
@@ -70,7 +70,7 @@ export default function SavingsOutlookCard({ data }: { data: SavingsProjection }
         </section>
         <section className="rounded-xl border border-dashed border-slate-300 bg-white p-4" aria-label="Verified bank balance">
           <p className="text-[11px] font-semibold text-slate-700 uppercase tracking-wider">Verified bank balance</p>
-          <p className="text-xl font-bold text-slate-400 mt-1">Not available</p>
+          <p className="text-xl font-bold text-slate-500 mt-1">Not available</p>
           <p className="text-[11px] text-slate-600 mt-1">{a.verifiedBankBalanceNote}</p>
         </section>
       </div>
