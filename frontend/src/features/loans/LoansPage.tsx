@@ -67,15 +67,15 @@ export default function LoansPage() {
         <div className="mb-8 flex items-start justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Loans</h1>
-            <p className="text-white/40 text-sm mt-1">{loans.length} total loans</p>
+            <p className="text-white/50 text-sm mt-1">{loans.length} total loans</p>
           </div>
           <div className="flex gap-3">
             <div className="px-4 py-2 rounded-xl bg-rose-500/10 border border-rose-500/20">
-              <p className="text-xs text-rose-400/60 uppercase tracking-widest">Monthly EMI</p>
+              <p className="text-xs text-rose-400 uppercase tracking-widest">Monthly EMI</p>
               <p className="text-sm font-semibold text-rose-400">{formatCurrency(totalEMI)}</p>
             </div>
             <div className="px-4 py-2 rounded-xl bg-orange-500/10 border border-orange-500/20">
-              <p className="text-xs text-orange-400/60 uppercase tracking-widest">Total Principal</p>
+              <p className="text-xs text-orange-400 uppercase tracking-widest">Total Principal</p>
               <p className="text-sm font-semibold text-orange-400">{formatCurrency(totalPrincipal)}</p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function LoansPage() {
               key={f}
               onClick={() => setShowActive(f)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                showActive === f ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
+                showActive === f ? "bg-white/10 text-white" : "text-white/50 hover:text-white/70"
               }`}
             >
               {f.charAt(0) + f.slice(1).toLowerCase()}
@@ -99,7 +99,7 @@ export default function LoansPage() {
 
         <div className="rounded-2xl bg-[#0f1117] border border-white/[0.06] overflow-hidden">
           {filtered.length === 0 ? (
-            <div className="text-center py-16 text-white/30">
+            <div className="text-center py-16 text-white/50">
               <p className="text-4xl mb-3">🏷️</p>
               <p className="text-sm mb-4">No loans found.</p>
               <AddButton accent="rose" onClick={() => setShowModal(true)}>
@@ -111,7 +111,7 @@ export default function LoansPage() {
               <thead>
                 <tr className="border-b border-white/[0.06]">
                   {["Name", "Type", "EMI / mo", "Interest", "End Date", "Status", ""].map((h) => (
-                    <th key={h} className={`px-5 py-4 text-xs text-white/30 uppercase tracking-widest font-medium ${h === "Name" ? "text-left" : "text-right"}`}>
+                    <th key={h} className={`px-5 py-4 text-xs text-white/50 uppercase tracking-widest font-medium ${h === "Name" ? "text-left" : "text-right"}`}>
                       {h}
                     </th>
                   ))}
@@ -124,17 +124,17 @@ export default function LoansPage() {
                     <tr key={loan.id} className="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors">
                       <td className="px-5 py-4">
                         <p className="text-sm font-medium text-white/90">{loan.name}</p>
-                        <p className="text-xs text-white/30 mt-0.5">Principal: {formatCurrency(loan.principal)}</p>
+                        <p className="text-xs text-white/50 mt-0.5">Principal: {formatCurrency(loan.principal)}</p>
                       </td>
                       <td className="px-5 py-4 text-right">
                         <span className={`text-xs font-medium px-2 py-1 rounded-lg ${colors.bg} ${colors.text}`}>{loan.type}</span>
                       </td>
                       <td className="px-5 py-4 text-right text-sm font-medium text-white">{formatCurrency(loan.emiAmount)}</td>
                       <td className="px-5 py-4 text-right text-sm text-white/60">{loan.interestRate}%</td>
-                      <td className="px-5 py-4 text-right text-xs text-white/40">{formatDate(loan.endDate)}</td>
+                      <td className="px-5 py-4 text-right text-xs text-white/50">{formatDate(loan.endDate)}</td>
                       <td className="px-5 py-4 text-right">
                         <span className={`text-xs font-semibold px-2 py-1 rounded-lg ${
-                          loan.active ? "bg-emerald-500/10 text-emerald-400" : "bg-white/5 text-white/30"
+                          loan.active ? "bg-emerald-500/10 text-emerald-400" : "bg-white/5 text-white/50"
                         }`}>
                           {loan.active ? "Active" : "Closed"}
                         </span>
@@ -144,7 +144,7 @@ export default function LoansPage() {
                           onClick={() => handleDelete(loan.id)}
                           disabled={deletingId === loan.id}
                           aria-label={`Delete ${loan.name}`}
-                          className="text-white/20 hover:text-rose-400 transition-colors text-sm disabled:opacity-40"
+                          className="text-white/50 hover:text-rose-400 transition-colors text-sm disabled:opacity-40"
                         >
                           {deletingId === loan.id ? "…" : "✕"}
                         </button>

@@ -12,7 +12,7 @@ export default function FullPageSpinner({
     <div className="min-h-screen bg-[#080a0e] flex items-center justify-center" role="status">
       <div className="flex flex-col items-center gap-4">
         <div className={`w-10 h-10 rounded-full border-2 animate-spin ${ACCENT_STYLES[accent].spinner}`} />
-        {label && <p className="text-white/40 text-sm tracking-widest uppercase">{label}</p>}
+        {label && <p className="text-white/50 text-sm tracking-widest uppercase">{label}</p>}
       </div>
     </div>
   );

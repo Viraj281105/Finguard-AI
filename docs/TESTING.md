@@ -116,9 +116,11 @@ also tested by `GoldenLedgerTest` in the backend), property tests, each check ag
 
 ## Browser end-to-end and accessibility tests
 
-`frontend/e2e/` (Playwright, Chromium) drives registration, statement import, adding a transaction, a budget, a goal, the
-remaining pages and sign-out against a running stack, with an axe scan of each page and dialog. It fails on any
-**critical** violation and prints **serious** ones (KI-068). It writes synthetic data only. CI runs it in the
+`frontend/e2e/` (Playwright, Chromium) drives registration, statement import, adding a transaction, a budget, a goal,
+a savings contribution, an investment, a loan, the forecast tabs, the category editor, sign-out and a refused sign-in
+against a running stack, with an axe scan of each page and dialog. Its last test fails on any **serious or critical**
+violation and lists every one. Not checked by axe: placeholder text, the contrast of borders and focus outlines, and
+anything a screen-reader user would only notice by listening. It writes synthetic data only. CI runs it in the
 `staging-smoke` job. Locally:
 
 ```powershell

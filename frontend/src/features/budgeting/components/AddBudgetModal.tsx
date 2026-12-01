@@ -103,7 +103,7 @@ export default function AddBudgetModal({
           </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 text-lg leading-none p-1"
+            className="text-slate-500 hover:text-slate-600 text-lg leading-none p-1"
           >
             ✕
           </button>
@@ -134,7 +134,7 @@ export default function AddBudgetModal({
                   })}
                 </optgroup>
               </select>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-slate-500 mt-1">
                 Transfers, investments, and card payments are non-spending flows and excluded.
               </p>
             </div>
@@ -179,7 +179,7 @@ export default function AddBudgetModal({
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 disabled:opacity-50 rounded-xl transition-colors shadow-2xs"
+              className="px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 disabled:opacity-50 rounded-xl transition-colors shadow-2xs"
             >
               {loading ? "Saving..." : isEditing ? "Update Limit" : "Set Budget"}
             </button>

@@ -43,33 +43,33 @@ export default function DataQualityCard({ data }: DataQualityCardProps) {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
         <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">Timeline Span</span>
+          <span className="text-[11px] font-medium text-slate-500 block mb-0.5">Timeline Span</span>
           <span className="text-sm font-bold text-slate-800">
             {coverageFrom && coverageTo ? `${formatDate(coverageFrom)} – ${formatDate(coverageTo)}` : "None"}
           </span>
-          <span className="text-[10px] text-slate-400 block mt-0.5">{totalDaysCovered} days span</span>
+          <span className="text-[10px] text-slate-500 block mt-0.5">{totalDaysCovered} days span</span>
         </div>
 
         <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">Months Covered</span>
+          <span className="text-[11px] font-medium text-slate-500 block mb-0.5">Months Covered</span>
           <span className="text-sm font-bold text-slate-800">{totalMonthsCovered} Months</span>
-          <span className="text-[10px] text-slate-400 block mt-0.5">
+          <span className="text-[10px] text-slate-500 block mt-0.5">
             {hasSufficientHistory ? "Sufficient for MoM" : "Need ≥ 3 for MoM"}
           </span>
         </div>
 
         <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">Total Ledger Rows</span>
+          <span className="text-[11px] font-medium text-slate-500 block mb-0.5">Total Ledger Rows</span>
           <span className="text-sm font-bold text-slate-800">{totalTransactions} Txns</span>
-          <span className="text-[10px] text-slate-400 block mt-0.5">Persisted records</span>
+          <span className="text-[10px] text-slate-500 block mt-0.5">Persisted records</span>
         </div>
 
         <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">Uncategorized</span>
+          <span className="text-[11px] font-medium text-slate-500 block mb-0.5">Uncategorized</span>
           <span className={`text-sm font-bold ${uncategorizedPercentage > 15 ? "text-amber-700" : "text-slate-800"}`}>
             {uncategorizedPercentage}%
           </span>
-          <span className="text-[10px] text-slate-400 block mt-0.5">
+          <span className="text-[10px] text-slate-500 block mt-0.5">
             {uncategorizedCount} row{uncategorizedCount !== 1 ? "s" : ""} uncategorized
           </span>
         </div>
@@ -86,7 +86,7 @@ export default function DataQualityCard({ data }: DataQualityCardProps) {
         <div className="space-y-1 pt-2 border-t border-slate-100">
           {(caveats ?? []).map((c, i) => (
             <div key={i} className="text-[11px] text-slate-500 flex items-start gap-1.5">
-              <span className="text-slate-400">•</span>
+              <span className="text-slate-500">•</span>
               <span>{c}</span>
             </div>
           ))}

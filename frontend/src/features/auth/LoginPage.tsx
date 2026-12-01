@@ -32,7 +32,7 @@ export default function LoginPage() {
       footer={
         <>
           Don't have an account?{" "}
-          <Link to="/register" className="text-emerald-400 hover:underline">
+          <Link to="/register" className="text-emerald-400 underline hover:text-emerald-300">
             Register
           </Link>
         </>

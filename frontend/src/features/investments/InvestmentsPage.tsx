@@ -63,17 +63,17 @@ export default function InvestmentsPage() {
         <div className="mb-8 flex items-start justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Investments</h1>
-            <p className="text-white/40 text-sm mt-1">{investments.length} holdings</p>
+            <p className="text-white/50 text-sm mt-1">{investments.length} holdings</p>
           </div>
           <div className="flex gap-3">
             <div className="px-4 py-2 rounded-xl bg-purple-500/10 border border-purple-500/20">
-              <p className="text-xs text-purple-400/60 uppercase tracking-widest">Invested</p>
+              <p className="text-xs text-purple-400 uppercase tracking-widest">Invested</p>
               <p className="text-sm font-semibold text-purple-400">{formatCurrency(totalInvested)}</p>
             </div>
             <div className={`px-4 py-2 rounded-xl border ${
               overallGain >= 0 ? "bg-emerald-500/10 border-emerald-500/20" : "bg-rose-500/10 border-rose-500/20"
             }`}>
-              <p className={`text-xs uppercase tracking-widest ${overallGain >= 0 ? "text-emerald-400/60" : "text-rose-400/60"}`}>P&L</p>
+              <p className={`text-xs uppercase tracking-widest ${overallGain >= 0 ? "text-emerald-400" : "text-rose-400"}`}>P&L</p>
               <p className={`text-sm font-semibold ${overallGain >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                 {overallGain >= 0 ? "+" : ""}{overallPct}%
               </p>
@@ -85,7 +85,7 @@ export default function InvestmentsPage() {
 
         <div className="rounded-2xl bg-[#0f1117] border border-white/[0.06] overflow-hidden">
           {investments.length === 0 ? (
-            <div className="text-center py-16 text-white/30">
+            <div className="text-center py-16 text-white/50">
               <p className="text-4xl mb-3">📊</p>
               <p className="text-sm mb-4">No investments yet.</p>
               <AddButton accent="violet" onClick={() => setShowModal(true)}>
@@ -97,7 +97,7 @@ export default function InvestmentsPage() {
               <thead>
                 <tr className="border-b border-white/[0.06]">
                   {["Name", "Type", "Invested", "Current Value", "P&L", ""].map((h) => (
-                    <th key={h} className={`px-6 py-4 text-xs text-white/30 uppercase tracking-widest font-medium ${h === "Name" ? "text-left" : "text-right"}`}>
+                    <th key={h} className={`px-6 py-4 text-xs text-white/50 uppercase tracking-widest font-medium ${h === "Name" ? "text-left" : "text-right"}`}>
                       {h}
                     </th>
                   ))}
@@ -113,7 +113,7 @@ export default function InvestmentsPage() {
                     <tr key={inv.id} className="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors">
                       <td className="px-6 py-4">
                         <p className="text-sm font-medium text-white/90">{inv.name}</p>
-                        {inv.notes && <p className="text-xs text-white/30 mt-0.5">{inv.notes}</p>}
+                        {inv.notes && <p className="text-xs text-white/50 mt-0.5">{inv.notes}</p>}
                       </td>
                       <td className="px-6 py-4 text-right">
                         <span className={`text-xs font-medium px-2 py-1 rounded-lg ${colors.bg} ${colors.text}`}>
@@ -132,7 +132,7 @@ export default function InvestmentsPage() {
                           onClick={() => handleDelete(inv.id)}
                           disabled={deletingId === inv.id}
                           aria-label={`Delete ${inv.name}`}
-                          className="text-white/20 hover:text-rose-400 transition-colors text-sm disabled:opacity-40"
+                          className="text-white/50 hover:text-rose-400 transition-colors text-sm disabled:opacity-40"
                         >
                           {deletingId === inv.id ? "…" : "✕"}
                         </button>

@@ -44,7 +44,7 @@ function Item({ item }: { item: BudgetOutlookItem }) {
         <div><dt className="text-slate-500">Budget</dt><dd className="font-semibold text-slate-900">{formatCurrency(item.budgetAmount)}</dd></div>
         <div>
           <dt className="text-slate-500">{item.remainingBudget < 0 ? "Over by" : "Remaining"}</dt>
-          <dd className={`font-semibold ${item.remainingBudget < 0 ? "text-rose-600" : "text-slate-900"}`}>{formatCurrency(Math.abs(item.remainingBudget))}</dd>
+          <dd className={`font-semibold ${item.remainingBudget < 0 ? "text-rose-700" : "text-slate-900"}`}>{formatCurrency(Math.abs(item.remainingBudget))}</dd>
         </div>
         <div>
           <dt className="text-slate-500">{completed ? "Final" : "Expected by month end"}</dt>

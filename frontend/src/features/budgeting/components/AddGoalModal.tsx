@@ -79,7 +79,7 @@ export default function AddGoalModal({ editingGoal, onClose, onSaved }: AddGoalM
           </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 text-lg leading-none p-1"
+            className="text-slate-500 hover:text-slate-600 text-lg leading-none p-1"
           >
             ✕
           </button>
@@ -128,7 +128,7 @@ export default function AddGoalModal({ editingGoal, onClose, onSaved }: AddGoalM
               onChange={(e) => setTargetDate(e.target.value)}
               className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
             />
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-[11px] text-slate-500 mt-1">
               Setting a target date enables monthly savings pace tracking.
             </p>
           </div>
@@ -158,7 +158,7 @@ export default function AddGoalModal({ editingGoal, onClose, onSaved }: AddGoalM
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 disabled:opacity-50 rounded-xl transition-colors shadow-2xs"
+              className="px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 disabled:opacity-50 rounded-xl transition-colors shadow-2xs"
             >
               {loading ? "Saving..." : isEditing ? "Save Changes" : "Create Goal"}
             </button>

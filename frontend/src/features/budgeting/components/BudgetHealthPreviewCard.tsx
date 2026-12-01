@@ -24,7 +24,7 @@ export default function BudgetHealthPreviewCard({ overview, goals }: BudgetHealt
         </div>
         <button
           onClick={() => navigate("/budgets")}
-          className="text-xs font-semibold text-sky-600 hover:text-sky-700 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-xl border border-sky-200/60 transition-colors"
+          className="text-xs font-semibold text-sky-700 hover:text-sky-800 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-xl border border-sky-200/60 transition-colors"
         >
           Manage Budgets & Goals →
         </button>
@@ -86,7 +86,7 @@ export default function BudgetHealthPreviewCard({ overview, goals }: BudgetHealt
                 <p className="text-xs text-slate-500">No monthly budgets configured yet.</p>
                 <button
                   onClick={() => navigate("/budgets")}
-                  className="mt-2 text-xs font-semibold text-sky-600 hover:underline"
+                  className="mt-2 text-xs font-semibold text-sky-700 hover:underline"
                 >
                   + Set monthly budget
                 </button>
@@ -120,7 +120,7 @@ export default function BudgetHealthPreviewCard({ overview, goals }: BudgetHealt
                 <p className="text-xs text-slate-500">No active savings goals tracked yet.</p>
                 <button
                   onClick={() => navigate("/budgets")}
-                  className="mt-2 text-xs font-semibold text-sky-600 hover:underline"
+                  className="mt-2 text-xs font-semibold text-sky-700 hover:underline"
                 >
                   + Create a financial goal
                 </button>

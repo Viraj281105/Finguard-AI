@@ -136,12 +136,12 @@ export default function CsvUpload({ onUploadComplete }: { onUploadComplete: () =
       <div className="flex items-center justify-between mb-5">
         <div>
           <h2 className="text-lg font-semibold text-white">Import Bank Statement</h2>
-          <p className="text-xs text-white/30 mt-0.5">Supports HDFC · ICICI · SBI · Axis · Kotak</p>
+          <p className="text-xs text-white/50 mt-0.5">Supports HDFC · ICICI · SBI · Axis · Kotak</p>
         </div>
         {state.phase !== "idle" && (
           <button
             onClick={reset}
-            className="text-xs text-white/40 hover:text-white/70 transition-colors px-3 py-1.5 rounded-lg hover:bg-white/5"
+            className="text-xs text-white/50 hover:text-white/70 transition-colors px-3 py-1.5 rounded-lg hover:bg-white/5"
           >
             Upload another
           </button>
@@ -178,7 +178,7 @@ export default function CsvUpload({ onUploadComplete }: { onUploadComplete: () =
               <p className="text-white/70 font-medium">
                 {isDragging ? "Drop your CSV here" : "Drag & drop your bank statement"}
               </p>
-              <p className="text-white/30 text-sm mt-1">
+              <p className="text-white/50 text-sm mt-1">
                 or <span className="text-[#00d4ff]">browse files</span> · CSV only · Max 5MB
               </p>
             </div>
@@ -203,7 +203,7 @@ export default function CsvUpload({ onUploadComplete }: { onUploadComplete: () =
             <span className="text-lg">❌</span>
             <div>
               <p className="text-rose-400 text-sm font-medium">Upload failed</p>
-              <p className="text-rose-400/70 text-xs mt-1">{state.message}</p>
+              <p className="text-rose-400 text-xs mt-1">{state.message}</p>
             </div>
           </div>
           <button

@@ -41,7 +41,7 @@ export function AuthField({
         id={id}
         required
         {...inputProps}
-        className="w-full bg-gray-800 text-white rounded-lg px-4 py-3 border border-gray-700 focus:outline-none focus:border-emerald-500"
+        className="w-full bg-gray-800 text-white placeholder-gray-400 rounded-lg px-4 py-3 border border-gray-700 focus:outline-none focus:border-emerald-500"
       />
     </div>
   );
@@ -52,7 +52,7 @@ export function AuthSubmit({ loading, idle, busy }: { loading: boolean; idle: st
     <button
       type="submit"
       disabled={loading}
-      className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white font-semibold py-3 rounded-lg transition-colors"
+      className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-gray-950 font-semibold py-3 rounded-lg transition-colors"
     >
       {loading ? busy : idle}
     </button>

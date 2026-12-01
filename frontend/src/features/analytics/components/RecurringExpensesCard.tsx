@@ -29,7 +29,7 @@ export default function RecurringExpensesCard({ data }: RecurringExpensesCardPro
           </p>
         </div>
         <div className="text-right">
-          <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold block">
+          <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">
             Est. Monthly Cost
           </span>
           <div className="flex items-baseline justify-end gap-1.5">
@@ -78,9 +78,9 @@ export default function RecurringExpensesCard({ data }: RecurringExpensesCardPro
             <div className="text-right flex-shrink-0">
               <div className="text-sm font-bold text-slate-900">
                 {formatCurrency(item.amount)}
-                <span className="text-[11px] font-normal text-slate-400">/mo</span>
+                <span className="text-[11px] font-normal text-slate-500">/mo</span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-500">
                 Latest: {formatDate(item.lastDate)}
               </div>
             </div>

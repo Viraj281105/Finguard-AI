@@ -78,12 +78,12 @@ export default function CategoryCell({ tx, onSelect, saving }: Props) {
         type="button"
         onClick={() => setEditing(true)}
         disabled={saving}
-        aria-label={`Change category for ${tx.title}`}
+        aria-label={`${label}: change category for ${tx.title}`}
         title={provenance}
         className={`text-xs px-2 py-1 rounded-lg transition-colors disabled:opacity-50 ${
           hasCategory
             ? `bg-white/5 text-white/60 hover:bg-white/10 ${nonSpending ? "italic" : ""}`
-            : "border border-dashed border-white/20 text-white/40 hover:border-white/40 hover:text-white/60"
+            : "border border-dashed border-white/20 text-white/50 hover:border-white/40 hover:text-white/80"
         }`}
       >
         {label}
@@ -108,14 +108,14 @@ export default function CategoryCell({ tx, onSelect, saving }: Props) {
             </span>
           )}
           {showConfidence && (
-            <span className="text-[10px] text-white/40">{Math.round((tx.categoryConfidence ?? 0) * 100)}%</span>
+            <span className="text-[10px] text-white/50">{Math.round((tx.categoryConfidence ?? 0) * 100)}%</span>
           )}
           <button
             type="button"
             disabled={saving}
             onClick={() => void choose(tx.category ?? "")}
             aria-label={`Confirm category for ${tx.title}`}
-            className="text-[10px] px-1.5 py-0.5 rounded text-white/40 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors disabled:opacity-40"
+            className="text-[10px] px-1.5 py-0.5 rounded text-white/50 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors disabled:opacity-40"
           >
             Confirm
           </button>

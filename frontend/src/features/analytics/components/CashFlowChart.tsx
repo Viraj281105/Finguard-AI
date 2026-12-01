@@ -91,7 +91,7 @@ export default function CashFlowChart({ data }: CashFlowChartProps) {
                   y={y + 3}
                   textAnchor="end"
                   fontSize="10"
-                  fill="#94a3b8"
+                  fill="#64748b"
                 >
                   {t >= 1000 ? `₹${Math.round(t / 1000)}k` : `₹${Math.round(t)}`}
                 </text>
