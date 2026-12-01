@@ -95,3 +95,25 @@ groups:
         annotations:
           summary: "SLO-5 Breach: Oldest pending outbox event age exceeds 60s"
 
+  # S2-02 (SLO-4, data integrity). The reconciler writes these as textfile metrics; they reach Prometheus only where a
+  # node_exporter textfile collector reads that file, which the local observability stack does not include. A run that
+  # never happened at all raises nothing here: the scheduled workflow's failure notification covers that.
+  - name: finguard_reconciliation
+    rules:
+      - alert: FinGuardReconciliationFailed
+        expr: finguard_reconcile_ok == 0
+        for: 5m
+        labels:
+          severity: critical
+          slo: SLO-4
+        annotations:
+          summary: "Reconciliation found a difference or could not run (docs/runbooks/reconciliation.md)"
+
+      - alert: FinGuardReconciliationStale
+        expr: time() - finguard_reconcile_last_success_timestamp > 36 * 3600
+        labels:
+          severity: warning
+          slo: SLO-4
+        annotations:
+          summary: "No successful reconciliation of the whole ledger for more than 36 hours"
+

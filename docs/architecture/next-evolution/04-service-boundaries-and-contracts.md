@@ -62,7 +62,7 @@ Defined in [05 §3](05-data-and-event-architecture.md#3-event-catalog-and-schema
 
 ## 6. Go reconciler contract (I-4)
 
-* **Input:** read-only DSN (role `finguard_reconciler`, `SELECT` on `transactions`, `analytics.*`, `upload_jobs`, `event_publication`); period selector (`--user`, `--month`, or all).
+* **Input:** read-only DSN (role `finguard_reconciler`, `SELECT` on `transactions`, `analytics.*`, `upload_jobs`, `event_outbox`); period selector (`--user`, `--month`, or all).
 * **Checks:** (1) per user-month `income`, `expenses`, `refunds`, `netCashFlow`, savings rate recomputed from `transactions` equal the analytics tables and, on a sample, the live API; (2) invariant `rows_processed + duplicate_rows + rejected_rows + skipped_rows = total_rows` per job; (3) no `transactions` row violates direction/category compatibility; (4) fingerprint uniqueness holds; (5) orphaned outbox publications older than threshold; (6) every amount has scale ≤ 2.
 * **Output:** `report.json` (schema-validated) with per-check `status`, `delta` (decimal string, not float), `samples`; exit code 0 only if all deltas are exactly zero; Prometheus textfile metrics (`finguard_reconcile_delta_total`, `finguard_reconcile_last_success_timestamp`).
 * **Independence rule:** it must **not** import any shared code with the Java definitions; correctness of the *definition* is established by a shared golden dataset (`contracts/golden/ledger-golden.json` with hand-verified aggregates) used by **both** test suites.

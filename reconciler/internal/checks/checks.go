@@ -111,15 +111,19 @@ func Run(ctx context.Context, conn *pgx.Conn, options Options) (Outcome, error) 
 }
 
 // Row-level security hides rows silently. A run that sees nothing would compare nothing with nothing and pass, so the
-// role must either be exempt from row-level security or be the reconciler role with its read policies in place.
+// role must either be exempt from row-level security, or be the reconciler role with a read policy on every table it
+// reads that has row-level security switched on.
 func (r run) requireFullVisibility() error {
 	var visible bool
 	err := r.tx.QueryRow(r.ctx, `
 		SELECT (SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user)
 		    OR (current_user = 'finguard_reconciler'
-		        AND (SELECT count(*) FROM pg_policies WHERE policyname = 'reconciler_read'
-		             AND (schemaname, tablename) IN
-		                 (('public', 'transactions'), ('public', 'upload_jobs'), ('analytics', 'monthly_summary'))) = 3)`,
+		        AND NOT EXISTS (
+		            SELECT FROM pg_class c
+		            WHERE c.oid IN ('public.transactions'::regclass, 'public.upload_jobs'::regclass,
+		                            'public.event_outbox'::regclass, 'analytics.monthly_summary'::regclass)
+		              AND c.relrowsecurity
+		              AND NOT EXISTS (SELECT FROM pg_policy p WHERE p.polrelid = c.oid AND p.polname = 'reconciler_read')))`,
 	).Scan(&visible)
 	if err != nil {
 		return err

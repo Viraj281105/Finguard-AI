@@ -47,6 +47,11 @@ Labels: see [README.md](README.md#status-vocabulary-used-in-every-document).
 > (it did not). Fixed: event delivery on the writing thread exhausted the connection pool under concurrent writes (ADR-020).
 > Measured on a developer machine: 50 batches of 100 rows, summary lag p99 0.47 s. Limits: KI-069.
 
+> **S2-02 reconciler (2026-12-01).** `reconciler/` (Go) recomputes monthly figures independently and checks five more
+> ledger rules as a read-only role (V14, ADR-021). On local staging the backend built 24,000 user-months from 192,000
+> synthetic rows and the reconciler matched all of them; a 0.01 change was named. Nightly workflow and alert rules added.
+> Limits: KI-070.
+
 ## 1. Snapshot
 
 | | |

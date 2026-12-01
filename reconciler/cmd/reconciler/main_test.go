@@ -168,3 +168,14 @@ func FuzzParseFlags(f *testing.F) {
 		}
 	})
 }
+
+func TestAFindingIsReportedEvenIfTheSelectionHasNoMonth(t *testing.T) {
+	db := testdb.New(t)
+	db.PendingEvent("golden-z", "2020-01", time.Hour) // a stuck event of a user with no ledger rows at all
+
+	r := execute(t, db.URL("finguard_reconciler"), "-user", "golden-z")
+
+	if r.code != 1 || r.report.Status != "fail" {
+		t.Fatalf("%d %+v", r.code, r.report)
+	}
+}

@@ -133,10 +133,13 @@ func reconcile(ctx context.Context, c config, dsn string) (report.Report, error)
 	if err != nil {
 		return none, err
 	}
-	if (c.options.User != "" || c.options.Month != "") && outcome.MonthsCompared+outcome.MonthsDeferred == 0 {
+	result := report.New(outcome, c.options, started)
+	// A mistyped selection must not read as a clean ledger; anything that was found is still reported.
+	selected := c.options.User != "" || c.options.Month != ""
+	if selected && result.Status == report.Pass && outcome.MonthsCompared+outcome.MonthsDeferred == 0 {
 		return none, errors.New("no user-month matches the selection")
 	}
-	return report.New(outcome, c.options, started), nil
+	return result, nil
 }
 
 func summarise(output io.Writer, r report.Report) {

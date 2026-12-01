@@ -1,0 +1,56 @@
+# promtool unit tests for the reconciliation alerts:  promtool test rules alerts_reconcile_test.yml
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  # A passing run an hour ago: nothing fires.
+  - interval: 1h
+    input_series:
+      - series: finguard_reconcile_ok
+        values: '1x48'
+      - series: finguard_reconcile_last_success_timestamp
+        values: '0+3600x48'
+    alert_rule_test:
+      - eval_time: 24h
+        alertname: FinGuardReconciliationFailed
+        exp_alerts: []
+      - eval_time: 24h
+        alertname: FinGuardReconciliationStale
+        exp_alerts: []
+
+  # The latest run found a difference or could not run.
+  - interval: 1m
+    input_series:
+      - series: finguard_reconcile_ok
+        values: '0x30'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: FinGuardReconciliationFailed
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              slo: SLO-4
+            exp_annotations:
+              summary: "Reconciliation found a difference or could not run (docs/runbooks/reconciliation.md)"
+
+  # Still "ok" on paper, but no successful run for more than a day and a half.
+  - interval: 1h
+    input_series:
+      - series: finguard_reconcile_ok
+        values: '1x48'
+      - series: finguard_reconcile_last_success_timestamp
+        values: '0x48'
+    alert_rule_test:
+      - eval_time: 35h
+        alertname: FinGuardReconciliationStale
+        exp_alerts: []
+      - eval_time: 40h
+        alertname: FinGuardReconciliationStale
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              slo: SLO-4
+            exp_annotations:
+              summary: "No successful reconciliation of the whole ledger for more than 36 hours"

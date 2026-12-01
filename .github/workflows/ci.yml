@@ -57,6 +57,44 @@ jobs:
           path: backend/target/site/jacoco/
           if-no-files-found: ignore
 
+  reconciler:
+    name: Reconciler (Go)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: reconciler/go.mod
+          cache-dependency-path: reconciler/go.sum
+
+      - name: Format and vet
+        working-directory: reconciler
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -d .; exit 1; }
+          go vet ./...
+
+      # Integration tests start PostgreSQL 18 containers and build the schema from the application's migrations.
+      - name: Run tests
+        working-directory: reconciler
+        run: go test ./...
+
+      - name: Run property tests (10,000 cases per invariant) and short fuzzing
+        working-directory: reconciler
+        run: |
+          go test ./internal/ledger -rapid.checks=10000
+          go test ./internal/ledger -run '^$' -fuzz FuzzParseHundredths -fuzztime 20s
+          go test ./cmd/reconciler -run '^$' -fuzz FuzzParseFlags -fuzztime 20s
+
+      - name: Check the reconciliation alert rules
+        run: |
+          docker run --rm -v "$PWD/ops/observability:/rules:ro" -w /rules --entrypoint promtool             prom/prometheus:v3.5.0 test rules alerts_reconcile_test.yml
+
+      - name: Build the container image
+        run: docker build -t finguard-reconciler reconciler
+
   frontend:
     name: Frontend (React / TypeScript / Vite)
     runs-on: ubuntu-latest

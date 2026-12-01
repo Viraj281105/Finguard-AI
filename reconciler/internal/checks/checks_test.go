@@ -259,3 +259,18 @@ func TestAllReadsSeeOneSnapshotAndWriteNothing(t *testing.T) {
 		t.Fatal(isolation, readOnly, err)
 	}
 }
+
+// Whatever table gains row-level security later, the run must refuse rather than quietly see nothing of it.
+func TestRowSecurityWithoutAReadPolicyOnAnyReadTableIsAnError(t *testing.T) {
+	for _, table := range []string{"transactions", "upload_jobs", "event_outbox", "analytics.monthly_summary"} {
+		t.Run(table, func(t *testing.T) {
+			db := testdb.New(t)
+			db.Exec("ALTER TABLE " + table + " ENABLE ROW LEVEL SECURITY")
+			db.Exec("DROP POLICY IF EXISTS reconciler_read ON " + table)
+			o, err := checks.Run(context.Background(), db.Reconciler, checks.Options{OutboxMaxAge: time.Minute})
+			if err == nil {
+				t.Fatalf("rows of %s are hidden from this role, yet the run reported %+v", table, o)
+			}
+		})
+	}
+}

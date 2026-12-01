@@ -220,6 +220,10 @@ Loan interest rate is `numeric(10,4)` allowing up to 4 decimal places (e.g. 8.75
 `V13__analytics_monthly_summary.sql` (S2-05): schema `analytics`, table `monthly_summary` (primary key `user_id`,
 `month`; `user_id` references `users` with `ON DELETE CASCADE`; money `numeric(38,2)`; row-level security as in V10). Derived and rebuildable: never a source of truth.
 
+`V14__reconciler_read_only_role.sql` (S2-02): role `finguard_reconciler` (created without login), `SELECT` on
+`transactions`, `upload_jobs`, `event_outbox` and `analytics.monthly_summary`, and `reconciler_read` row-level security
+policies on the three of those tables that have row-level security. No write privilege.
+
 ## Expand/Contract and Zero-Downtime Migration Policy (S1-07, 09 §6)
 
 Every schema migration must adhere to the rolling-deployment-safe checklist:
