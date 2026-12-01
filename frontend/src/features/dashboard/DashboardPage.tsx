@@ -83,8 +83,8 @@ export default function DashboardPage() {
           <div className="flex items-center gap-2.5">
             <span className="text-xl">🛡️</span>
             <span className="font-bold text-lg tracking-tight text-slate-900">
-              Fin<span className="text-sky-600">Guard</span>
-              <span className="text-[11px] font-semibold text-slate-500 ml-1.5 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200">
+              Fin<span className="text-sky-700">Guard</span>
+              <span className="text-[11px] font-semibold text-slate-600 ml-1.5 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200">
                 AI Intelligence
               </span>
             </span>
@@ -154,7 +154,7 @@ export default function DashboardPage() {
         {/* Empty state for new users */}
         {quality?.totalTransactions === 0 && recentTx.length === 0 && (
           <div className="mb-8 p-8 rounded-2xl bg-white border border-slate-200/80 shadow-sm text-center">
-            <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-3 text-2xl">
+            <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center mx-auto mb-3 text-2xl">
               📊
             </div>
             <h2 className="text-lg font-bold text-slate-900 mb-1">No Financial Data Available</h2>
@@ -163,7 +163,7 @@ export default function DashboardPage() {
             </p>
             <button
               onClick={() => navigate("/transactions")}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-700 hover:bg-sky-800 text-white transition-colors"
             >
               Add Transaction
             </button>
@@ -312,14 +312,14 @@ export default function DashboardPage() {
             </div>
             <button
               onClick={() => navigate("/transactions")}
-              className="text-xs font-semibold text-sky-600 hover:text-sky-700 hover:underline"
+              className="text-xs font-semibold text-sky-700 hover:text-sky-800 hover:underline"
             >
               View ledger ({recentTx.length} items) →
             </button>
           </div>
 
           {recentTx.length === 0 ? (
-            <p className="text-slate-400 text-xs text-center py-8">
+            <p className="text-slate-500 text-xs text-center py-8">
               No transactions recorded yet. Upload a bank statement above to get started.
             </p>
           ) : (

@@ -68,7 +68,7 @@ export default function AddTransactionModal({ onClose, onAdded }: Props) {
                   ? t === "INCOME"
                     ? "bg-emerald-500/20 text-emerald-400"
                     : "bg-rose-500/20 text-rose-400"
-                  : "text-white/30 hover:text-white/60"
+                  : "text-white/50 hover:text-white/60"
               }`}
             >
               {t}

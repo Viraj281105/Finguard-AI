@@ -1,3 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Colour rules (WCAG AA, KI-068). Light pages: text no lighter than slate-500, slate-600 on a slate-100 fill, and
+ * sky/emerald/rose text at 700. Dark pages: white text no fainter than /50, accents at full strength. The end-to-end
+ * test checks this with axe, which does not look at placeholders: their colour is set here for light controls, and dark
+ * controls set their own.
+ */
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    color: theme("colors.slate.500");
+  }
+}

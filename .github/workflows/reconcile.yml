@@ -1,0 +1,83 @@
+name: Nightly reconciliation
+
+# S2-02: a fresh staging stack, a synthetic ledger of 1,000 users x 24 months, and the independent reconciler. A failed
+# run is the alert (GitHub notifies the repository's watchers of failed scheduled runs). No real data is involved.
+on:
+  schedule:
+    - cron: '41 2 * * *'
+  workflow_dispatch:
+  # Prove the drill before a change to it, or to what it checks, is merged.
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'reconciler/**'
+      - 'scripts/reconcile-drill.mjs'
+      - '.github/workflows/reconcile.yml'
+      - 'backend/src/main/resources/db/migration/**'
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    name: Reconcile a synthetic ledger on staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Build the reconciler image
+        run: docker build -t finguard-reconciler reconciler
+
+      - name: Boot containerised staging stack
+        run: |
+          chmod +x scripts/staging-up.sh scripts/staging-down.sh
+          ./scripts/staging-up.sh
+
+      - name: Run the reconciliation drill
+        env:
+          RECONCILER_IMAGE: finguard-reconciler
+        run: node scripts/reconcile-drill.mjs
+
+      - name: Keep the report and metrics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reconciliation-report
+          path: .staging/reconcile/
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+      - name: Dump backend logs on failure
+        if: failure()
+        run: docker logs finguard-staging-backend --tail 300
+
+      - name: Tear down staging stack
+        if: always()
+        run: ./scripts/staging-down.sh
+
+  fuzz:
+    name: Long fuzzing of the reconciler's inputs
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: reconciler/go.mod
+          cache-dependency-path: reconciler/go.sum
+
+      - name: Fuzz
+        working-directory: reconciler
+        run: |
+          go test ./internal/ledger -run '^$' -fuzz FuzzParseHundredths -fuzztime 5m
+          go test ./cmd/reconciler -run '^$' -fuzz FuzzParseFlags -fuzztime 5m

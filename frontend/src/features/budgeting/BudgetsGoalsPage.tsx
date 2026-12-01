@@ -171,8 +171,8 @@ export default function BudgetsGoalsPage() {
               onClick={() => navigate("/dashboard")}
               className="font-bold text-lg tracking-tight text-slate-900 cursor-pointer"
             >
-              Fin<span className="text-sky-600">Guard</span>
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 ml-1.5">
+              Fin<span className="text-sky-700">Guard</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 ml-1.5">
                 AI
               </span>
             </span>
@@ -295,7 +295,7 @@ export default function BudgetsGoalsPage() {
                         setEditingBudget(null);
                         setShowAddBudgetModal(true);
                       }}
-                      className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-colors shadow-2xs"
+                      className="px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-xl transition-colors shadow-2xs"
                     >
                       + Add Category Budget
                     </button>
@@ -306,7 +306,7 @@ export default function BudgetsGoalsPage() {
                       <p className="text-sm font-semibold text-slate-700">
                         No category budgets configured for {currentMonth}
                       </p>
-                      <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+                      <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                         Create monthly limits for variable categories like Groceries, Dining, or Transport to monitor expenditure.
                       </p>
                       <button
@@ -314,7 +314,7 @@ export default function BudgetsGoalsPage() {
                           setEditingBudget(null);
                           setShowAddBudgetModal(true);
                         }}
-                        className="mt-3 px-4 py-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-xl border border-sky-200 transition-colors"
+                        className="mt-3 px-4 py-1.5 text-xs font-semibold text-sky-700 hover:text-sky-800 bg-sky-50 hover:bg-sky-100 rounded-xl border border-sky-200 transition-colors"
                       >
                         + Set First Category Budget
                       </button>
@@ -364,7 +364,7 @@ export default function BudgetsGoalsPage() {
                   setEditingGoal(null);
                   setShowAddGoalModal(true);
                 }}
-                className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-colors shadow-2xs"
+                className="px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-xl transition-colors shadow-2xs"
               >
                 + New Financial Goal
               </button>
@@ -395,7 +395,7 @@ export default function BudgetsGoalsPage() {
                     setEditingGoal(null);
                     setShowAddGoalModal(true);
                   }}
-                  className="mt-4 px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-colors shadow-2xs"
+                  className="mt-4 px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-xl transition-colors shadow-2xs"
                 >
                   + Create Your First Goal
                 </button>

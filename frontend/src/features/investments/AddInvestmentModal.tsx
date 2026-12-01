@@ -62,7 +62,7 @@ export default function AddInvestmentModal({ onClose, onAdded }: Props) {
         </Field>
 
         <div>
-          <p className="block text-xs text-white/40 mb-1.5 uppercase tracking-widest">Type</p>
+          <p className="block text-xs text-white/50 mb-1.5 uppercase tracking-widest">Type</p>
           <div className="grid grid-cols-3 gap-2">
             {TYPES.map((t) => (
               <button
@@ -72,7 +72,7 @@ export default function AddInvestmentModal({ onClose, onAdded }: Props) {
                 className={`py-2 rounded-xl text-xs font-medium transition-all border ${
                   form.type === t
                     ? ACCENT_STYLES.violet.selected
-                    : "text-white/30 border-white/[0.08] hover:text-white/60"
+                    : "text-white/50 border-white/[0.08] hover:text-white/60"
                 }`}
               >
                 {t.replace("_", " ")}

@@ -137,7 +137,7 @@ export default function CashFlowForecastChart({ data }: { data: CashFlowForecast
           {ticks.map((t) => (
             <g key={t}>
               <line x1={left} y1={y(t)} x2={width - right} y2={y(t)} stroke="#f1f5f9" />
-              <text x={left - 8} y={y(t) + 3} textAnchor="end" fontSize="10" fill="#94a3b8">{tick(t)}</text>
+              <text x={left - 8} y={y(t) + 3} textAnchor="end" fontSize="10" fill="#64748b">{tick(t)}</text>
             </g>
           ))}
           {min < 0 && <line x1={left} y1={zeroY} x2={width - right} y2={zeroY} stroke="#94a3b8" />}
@@ -185,7 +185,7 @@ export default function CashFlowForecastChart({ data }: { data: CashFlowForecast
                 )}
                 <text x={cx} y={height - 22} textAnchor="middle" fontSize="11" fontWeight={projected ? 700 : 500}
                   fill={projected ? "#0369a1" : "#475569"}>{shortMonth(c.month)}</text>
-                {partial && <text x={cx} y={height - 9} textAnchor="middle" fontSize="9" fill="#94a3b8">so far</text>}
+                {partial && <text x={cx} y={height - 9} textAnchor="middle" fontSize="9" fill="#64748b">so far</text>}
               </g>
             );
           })}

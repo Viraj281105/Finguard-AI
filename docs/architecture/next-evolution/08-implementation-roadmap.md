@@ -190,7 +190,7 @@ Order: S2-01 → S2-05 → S2-02 → S2-04 → S2-03 → S2-07; S2-06 and S2-08 
 ### S2-05 — Analytics-refresh and review-metrics consumers · **P2** · 5 d [Implemented 2026-11-30, see ADR-020 and KI-069]
 * **Proposal:** consumers with inbox, recompute-from-ledger, coalescing by user-month; metrics from `category_reviewed`; replay runbook exercised. **Dependencies:** S1-02. **Acceptance:** replay produces identical rows; duplicate delivery harmless; lag ≤ 60 s p99 at 50 concurrent imports. **Security/cost/rollback:** flag `analytics.refresh.enabled`; derived tables droppable. **Portfolio:** idempotent consumers. **DoD:** failure-mode drills documented.
 
-### S2-02 — Go reconciler and golden dataset · **P2** · 8 d
+### S2-02 — Go reconciler and golden dataset · **P2** · 8 d [Implemented 2026-12-01, see ADR-021 and KI-070]
 * **Proposal:** Project G/[04 §6](04-service-boundaries-and-contracts.md#6-go-reconciler-contract-i-4); `contracts/golden/`; read-only role; Prometheus textfile metrics; Dockerfile (distroless/static, non-root); `go test -fuzz` for parsing of its inputs; testcontainers-go against PG 18. **Dependencies:** S2-05, S1-07 (invariants). **Acceptance:** Project G criteria. **Security:** SELECT-only role (test proves `INSERT` fails); no secrets in logs. **Cost:** a CronJob/compose service, negligible. **Rollback:** disable schedule; no product dependency. **Portfolio:** Go. **DoD:** runs nightly in staging; alert wired.
 
 ### S2-04 — Summary table and offline analytics · **P2** · 6 d

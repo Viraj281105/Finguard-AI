@@ -88,7 +88,7 @@ export default function GoalCard({
           <div className="flex items-center gap-1">
             <button
               onClick={() => onEdit(goal)}
-              className="text-slate-400 hover:text-slate-700 p-1 rounded-lg text-xs"
+              className="text-slate-500 hover:text-slate-700 p-1 rounded-lg text-xs"
               title="Edit Goal"
             >
               Edit
@@ -96,7 +96,7 @@ export default function GoalCard({
             {!isArchived ? (
               <button
                 onClick={() => onArchive(goal)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg text-xs"
+                className="text-slate-500 hover:text-slate-700 p-1 rounded-lg text-xs"
                 title="Archive Goal"
               >
                 Archive
@@ -104,7 +104,7 @@ export default function GoalCard({
             ) : null}
             <button
               onClick={() => onDelete(goal.id)}
-              className="text-slate-400 hover:text-rose-600 p-1 rounded-lg text-xs"
+              className="text-slate-500 hover:text-rose-700 p-1 rounded-lg text-xs"
               title="Delete Goal"
             >
               Delete
@@ -135,11 +135,11 @@ export default function GoalCard({
         {/* Financial Details Grid */}
         <div className="grid grid-cols-2 gap-3 py-3 border-t border-slate-100 text-xs">
           <div>
-            <span className="text-slate-400 text-[10px]">Saved Progress</span>
+            <span className="text-slate-500 text-[10px]">Saved Progress</span>
             <p className="font-extrabold text-slate-900 mt-0.5">{formatCurrency(currentAmount)}</p>
           </div>
           <div>
-            <span className="text-slate-400 text-[10px]">Target Goal</span>
+            <span className="text-slate-500 text-[10px]">Target Goal</span>
             <p className="font-extrabold text-slate-800 mt-0.5">{formatCurrency(targetAmount)}</p>
           </div>
         </div>
@@ -179,7 +179,7 @@ export default function GoalCard({
         {!isArchived && !isCompleted && (
           <button
             onClick={() => onContribute(goal)}
-            className="px-3.5 py-1.5 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-colors shadow-2xs"
+            className="px-3.5 py-1.5 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-xl transition-colors shadow-2xs"
           >
             + Record Savings
           </button>

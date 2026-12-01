@@ -96,7 +96,7 @@ export default function InsightsFeed({ insights }: InsightsFeedProps) {
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/50 text-[11px] text-slate-500">
               <span className="font-medium text-slate-600">Rule: {item.ruleTriggered}</span>
               {item.confidenceCaveat && (
-                <span className="text-slate-400 italic">{item.confidenceCaveat}</span>
+                <span className="text-slate-500 italic">{item.confidenceCaveat}</span>
               )}
             </div>
           </div>

@@ -74,7 +74,7 @@ export default function CategoryBreakdownChart({ data }: CategoryBreakdownChartP
           </p>
         </div>
         <div className="text-right">
-          <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold block">Net Expenses</span>
+          <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Net Expenses</span>
           <span className="text-lg font-bold text-slate-900">{formatCurrency(totalNetExpenses)}</span>
         </div>
       </div>
@@ -128,7 +128,7 @@ export default function CategoryBreakdownChart({ data }: CategoryBreakdownChartP
                     <span className="text-base font-bold text-slate-900">
                       {formatCurrency(active.amount)}
                     </span>
-                    <span className="text-[11px] font-medium text-slate-400">
+                    <span className="text-[11px] font-medium text-slate-500">
                       {active.percentage}%
                     </span>
                   </>
@@ -136,13 +136,13 @@ export default function CategoryBreakdownChart({ data }: CategoryBreakdownChartP
               })()
             ) : (
               <>
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-tight">
+                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-tight">
                   Total Spend
                 </span>
                 <span className="text-base font-bold text-slate-900">
                   {formatCurrency(totalGrossExpenses)}
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-500">
                   {categories.length} categories
                 </span>
               </>
@@ -183,7 +183,7 @@ export default function CategoryBreakdownChart({ data }: CategoryBreakdownChartP
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-slate-500">
                       {cat.transactionCount} txn{cat.transactionCount !== 1 ? "s" : ""} · avg {formatCurrency(cat.averageTransactionAmount)}
                     </span>
                   </div>
@@ -199,8 +199,8 @@ export default function CategoryBreakdownChart({ data }: CategoryBreakdownChartP
                       <span
                         className={
                           cat.momChangePct > 0
-                            ? "text-rose-600 font-medium"
-                            : "text-emerald-600 font-medium"
+                            ? "text-rose-700 font-medium"
+                            : "text-emerald-700 font-medium"
                         }
                       >
                         {cat.momChangePct > 0 ? "↑" : "↓"}

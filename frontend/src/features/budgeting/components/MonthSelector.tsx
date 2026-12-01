@@ -84,7 +84,7 @@ export default function MonthSelector({ currentMonth, onMonthChange }: MonthSele
             Jump to Current Month
           </button>
         )}
-        <span className="text-xs text-slate-400 font-mono">
+        <span className="text-xs text-slate-500 font-mono">
           {currentMonth}
         </span>
       </div>

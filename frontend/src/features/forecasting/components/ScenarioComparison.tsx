@@ -56,7 +56,7 @@ export default function ScenarioComparison({ columns, caption }: { columns: Comp
                   <td key={c.key} className="py-2 px-2 text-right">
                     <span className="font-semibold text-slate-900">{r.fmt ? r.fmt(v) : money(v)}</span>
                     {d !== null && d !== 0 && (
-                      <span className={`block text-[10px] ${(r.spending ? d < 0 : d > 0) ? "text-emerald-600" : "text-rose-600"}`}>
+                      <span className={`block text-[10px] ${(r.spending ? d < 0 : d > 0) ? "text-emerald-700" : "text-rose-700"}`}>
                         {signed(d, formatCurrency)}
                       </span>
                     )}

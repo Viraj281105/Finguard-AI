@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finguard.ai/contracts/reconciliation/report.v1.json",
+  "title": "Reconciliation report v1",
+  "description": "report.json written by the reconciler. status is pass (every check clean), fail (differences found) or error (the checks could not run; error says why). delta is the summed absolute money difference as a decimal string. Samples carry identifiers and figures only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "startedAt", "status", "selector", "monthsCompared", "monthsDeferred", "checks"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "startedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "status": { "type": "string", "enum": ["pass", "fail", "error"] },
+    "error": { "type": "string" },
+    "selector": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "user": { "type": "string" },
+        "month": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" }
+      }
+    },
+    "monthsCompared": { "type": "integer", "minimum": 0 },
+    "monthsDeferred": { "type": "integer", "minimum": 0 },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "status", "violations", "delta", "samples"],
+        "properties": {
+          "check": {
+            "type": "string",
+            "enum": ["monthly_summary", "import_row_counts", "category_direction", "fingerprint_uniqueness", "outbox_lag", "amount_scale"]
+          },
+          "status": { "type": "string", "enum": ["pass", "fail"] },
+          "violations": { "type": "integer", "minimum": 0 },
+          "delta": { "type": "string", "pattern": "^[0-9]+\\.[0-9]{2}$" },
+          "samples": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["field", "expected", "actual"],
+              "properties": {
+                "user": { "type": "string" },
+                "month": { "type": "string" },
+                "field": { "type": "string" },
+                "expected": { "type": "string" },
+                "actual": { "type": "string" },
+                "delta": { "type": "string", "pattern": "^[0-9]+\\.[0-9]{2}$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

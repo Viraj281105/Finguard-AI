@@ -32,7 +32,7 @@ export default function RegisterPage() {
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/login" className="text-emerald-400 hover:underline">
+          <Link to="/login" className="text-emerald-400 underline hover:text-emerald-300">
             Sign in
           </Link>
         </>

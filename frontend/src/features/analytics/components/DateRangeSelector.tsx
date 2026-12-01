@@ -72,7 +72,7 @@ export default function DateRangeSelector({ onRangeChange }: DateRangeSelectorPr
 
       {/* Custom Date Range */}
       <form onSubmit={handleCustomApply} className="flex items-center gap-2 text-xs">
-        <span className="text-slate-400 font-medium">Custom:</span>
+        <span className="text-slate-500 font-medium">Custom:</span>
         <input
           type="date"
           value={customFrom}
@@ -80,7 +80,7 @@ export default function DateRangeSelector({ onRangeChange }: DateRangeSelectorPr
           className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 text-xs focus:outline-hidden focus:ring-1 focus:ring-sky-500"
           aria-label="Start date"
         />
-        <span className="text-slate-400">–</span>
+        <span className="text-slate-500">–</span>
         <input
           type="date"
           value={customTo}
@@ -91,7 +91,7 @@ export default function DateRangeSelector({ onRangeChange }: DateRangeSelectorPr
         <button
           type="submit"
           disabled={!customFrom || !customTo}
-          className="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-semibold hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="px-3 py-1 rounded-lg bg-sky-700 text-white text-xs font-semibold hover:bg-sky-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           Apply
         </button>

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "description": "Synthetic ledger with monthly figures worked out by hand. The Java definition (AnalyticsService.monthlyFlowsOf) and the Go reconciler are each tested against this file; neither may generate it. Amounts and rates are decimal strings; savingsRate is null when income is zero.",
+  "users": [
+    {
+      "id": "golden-a",
+      "transactions": [
+        { "date": "2026-01-01", "type": "INCOME", "amount": "50000.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-01-05", "type": "EXPENSE", "amount": "12000.50", "category": "HOUSING", "needsReview": false },
+        { "date": "2026-01-12", "type": "EXPENSE", "amount": "2499.25", "category": "GROCERIES", "needsReview": false },
+        { "date": "2026-01-20", "type": "EXPENSE", "amount": "300.00", "category": null, "needsReview": false },
+        { "date": "2026-01-31", "type": "INCOME", "amount": "150.00", "category": null, "needsReview": false },
+
+        { "date": "2026-02-01", "type": "INCOME", "amount": "40000.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-02-02", "type": "EXPENSE", "amount": "10000.00", "category": "TRANSFERS", "needsReview": false },
+        { "date": "2026-02-03", "type": "INCOME", "amount": "2000.00", "category": "TRANSFERS", "needsReview": false },
+        { "date": "2026-02-04", "type": "EXPENSE", "amount": "5000.00", "category": "INVESTMENTS", "needsReview": false },
+        { "date": "2026-02-05", "type": "INCOME", "amount": "700.00", "category": "INVESTMENTS", "needsReview": false },
+        { "date": "2026-02-06", "type": "EXPENSE", "amount": "8000.00", "category": "CARD_PAYMENTS", "needsReview": false },
+        { "date": "2026-02-28", "type": "EXPENSE", "amount": "1000.00", "category": "DINING", "needsReview": false },
+
+        { "date": "2026-03-01", "type": "INCOME", "amount": "10000.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-03-02", "type": "EXPENSE", "amount": "3000.00", "category": "SHOPPING", "needsReview": false },
+        { "date": "2026-03-10", "type": "INCOME", "amount": "500.00", "category": "REFUNDS", "needsReview": false },
+        { "date": "2026-03-31", "type": "INCOME", "amount": "250.00", "category": "REFUNDS", "needsReview": false },
+
+        { "date": "2026-04-01", "type": "INCOME", "amount": "1000.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-04-02", "type": "EXPENSE", "amount": "100.00", "category": "DINING", "needsReview": false },
+        { "date": "2026-04-03", "type": "INCOME", "amount": "400.00", "category": "REFUNDS", "needsReview": false },
+
+        { "date": "2026-05-01", "type": "EXPENSE", "amount": "600.00", "category": "TRANSFERS", "needsReview": true },
+        { "date": "2026-05-02", "type": "INCOME", "amount": "200.00", "category": "REFUNDS", "needsReview": true },
+        { "date": "2026-05-03", "type": "EXPENSE", "amount": "50.00", "category": "CARD_PAYMENTS", "needsReview": true },
+        { "date": "2026-05-04", "type": "INCOME", "amount": "1000.00", "category": "INCOME", "needsReview": true },
+        { "date": "2026-05-05", "type": "EXPENSE", "amount": "25.00", "category": "DINING", "needsReview": true },
+        { "date": "2026-05-06", "type": "INCOME", "amount": "40.00", "category": "REFUNDS", "needsReview": false }
+      ],
+      "months": [
+        { "month": "2026-01", "income": "50150.00", "grossExpenses": "14799.75", "refunds": "0.00", "expenses": "14799.75", "netCashFlow": "35350.25", "savingsRate": "70.49", "transactionCount": 5 },
+        { "month": "2026-02", "income": "40000.00", "grossExpenses": "1000.00", "refunds": "0.00", "expenses": "1000.00", "netCashFlow": "39000.00", "savingsRate": "97.50", "transactionCount": 7 },
+        { "month": "2026-03", "income": "10000.00", "grossExpenses": "3000.00", "refunds": "750.00", "expenses": "2250.00", "netCashFlow": "7750.00", "savingsRate": "77.50", "transactionCount": 4 },
+        { "month": "2026-04", "income": "1000.00", "grossExpenses": "100.00", "refunds": "400.00", "expenses": "0.00", "netCashFlow": "1300.00", "savingsRate": "130.00", "transactionCount": 3 },
+        { "month": "2026-05", "income": "1200.00", "grossExpenses": "675.00", "refunds": "40.00", "expenses": "635.00", "netCashFlow": "565.00", "savingsRate": "47.08", "transactionCount": 6 }
+      ]
+    },
+    {
+      "id": "golden-b",
+      "transactions": [
+        { "date": "2026-01-10", "type": "EXPENSE", "amount": "500.00", "category": "TRANSFERS", "needsReview": false },
+        { "date": "2026-01-11", "type": "INCOME", "amount": "500.00", "category": "TRANSFERS", "needsReview": false },
+
+        { "date": "2026-02-14", "type": "EXPENSE", "amount": "80.00", "category": "DINING", "needsReview": false },
+
+        { "date": "2026-03-01", "type": "INCOME", "amount": "800.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-03-31", "type": "EXPENSE", "amount": "799.00", "category": "GROCERIES", "needsReview": false },
+
+        { "date": "2026-04-01", "type": "INCOME", "amount": "800.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-04-30", "type": "EXPENSE", "amount": "801.00", "category": "GROCERIES", "needsReview": false },
+
+        { "date": "2026-05-01", "type": "INCOME", "amount": "100.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-05-02", "type": "EXPENSE", "amount": "250.00", "category": "UNCATEGORIZED", "needsReview": false },
+
+        { "date": "2026-06-01", "type": "INCOME", "amount": "10000000000000.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-06-02", "type": "INCOME", "amount": "0.10", "category": "INCOME", "needsReview": false },
+        { "date": "2026-06-03", "type": "INCOME", "amount": "0.20", "category": "INCOME", "needsReview": false },
+        { "date": "2026-06-04", "type": "EXPENSE", "amount": "0.01", "category": "FEES", "needsReview": false }
+      ],
+      "months": [
+        { "month": "2026-01", "income": "0.00", "grossExpenses": "0.00", "refunds": "0.00", "expenses": "0.00", "netCashFlow": "0.00", "savingsRate": null, "transactionCount": 2 },
+        { "month": "2026-02", "income": "0.00", "grossExpenses": "80.00", "refunds": "0.00", "expenses": "80.00", "netCashFlow": "-80.00", "savingsRate": null, "transactionCount": 1 },
+        { "month": "2026-03", "income": "800.00", "grossExpenses": "799.00", "refunds": "0.00", "expenses": "799.00", "netCashFlow": "1.00", "savingsRate": "0.13", "transactionCount": 2 },
+        { "month": "2026-04", "income": "800.00", "grossExpenses": "801.00", "refunds": "0.00", "expenses": "801.00", "netCashFlow": "-1.00", "savingsRate": "-0.13", "transactionCount": 2 },
+        { "month": "2026-05", "income": "100.00", "grossExpenses": "250.00", "refunds": "0.00", "expenses": "250.00", "netCashFlow": "-150.00", "savingsRate": "-150.00", "transactionCount": 2 },
+        { "month": "2026-06", "income": "10000000000000.30", "grossExpenses": "0.01", "refunds": "0.00", "expenses": "0.01", "netCashFlow": "10000000000000.29", "savingsRate": "100.00", "transactionCount": 4 }
+      ]
+    },
+    {
+      "id": "golden-legacy",
+      "invalidForTheLedger": true,
+      "note": "Categories against the transaction's direction. The application no longer accepts them, older data may hold them: both definitions must still count them the same way, and the reconciler's category check reports them.",
+      "transactions": [
+        { "date": "2026-01-01", "type": "INCOME", "amount": "1000.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-01-02", "type": "EXPENSE", "amount": "300.00", "category": "DINING", "needsReview": false },
+        { "date": "2026-01-03", "type": "INCOME", "amount": "250.00", "category": "SHOPPING", "needsReview": false },
+        { "date": "2026-01-04", "type": "INCOME", "amount": "40.00", "category": "SHOPPING", "needsReview": true },
+        { "date": "2026-01-05", "type": "EXPENSE", "amount": "70.00", "category": "REFUNDS", "needsReview": false },
+        { "date": "2026-01-06", "type": "EXPENSE", "amount": "20.00", "category": "INCOME", "needsReview": false },
+        { "date": "2026-01-07", "type": "INCOME", "amount": "5.00", "category": "CARD_PAYMENTS", "needsReview": false }
+      ],
+      "months": [
+        { "month": "2026-01", "income": "1000.00", "grossExpenses": "300.00", "refunds": "290.00", "expenses": "10.00", "netCashFlow": "990.00", "savingsRate": "99.00", "transactionCount": 7 }
+      ]
+    }
+  ]
+}
