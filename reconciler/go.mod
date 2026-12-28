@@ -3,7 +3,7 @@ module github.com/Viraj281105/Finguard-AI/reconciler
 go 1.27
 
 require (
-	github.com/jackc/pgx/v5 v5.13.0
+	github.com/jackc/pgx/v5 v5.14.0
 	github.com/testcontainers/testcontainers-go v0.45.0
 	pgregory.net/rapid v1.3.0
 )
